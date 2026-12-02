@@ -1,0 +1,2207 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Palavra Viva — Bíblia Sagrada (Edição BL-AL Linguagem Atual)</title>
+
+  <!-- Google Fonts: Cormorant Garamond, Lora & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- PDF.js CDN for optional local PDF text extraction -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF8F5',
+            linen: '#F2ECE1',
+            sand: '#E6DCCB',
+            espresso: '#2C2621',
+            warmgray: '#6E655D',
+            gold: {
+              DEFAULT: '#C5A059',
+              dark: '#B08A3E',
+              light: '#DFC58E',
+              soft: 'rgba(197, 160, 89, 0.14)'
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            scripture: ['"Lora"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            'editorial': '0 24px 60px -15px rgba(44, 38, 33, 0.08), 0 4px 16px -4px rgba(197, 160, 89, 0.12)',
+            'page': '0 10px 40px -10px rgba(44, 38, 33, 0.07), inset 0 1px 0 rgba(255,255,255,0.8)',
+            'gold-glow': '0 12px 35px -6px rgba(197, 160, 89, 0.28)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ========================================================================
+       PALAVRA VIVA — ESTÉTICA EDITORIAL EM LINHO E LUZ MATINAL
+       ======================================================================== */
+    :root {
+      --bg-canvas: #F2ECE1;
+      --bg-paper: #FAF8F5;
+      --bg-sand: #E6DCCB;
+      --text-ink: #2C2621;
+      --text-muted: #6E655D;
+      --accent-gold: #C5A059;
+      --accent-gold-dark: #B08A3E;
+      --scripture-size: 1.15rem;
+      --scripture-leading: 1.95;
+    }
+
+    body.theme-linen {
+      --bg-canvas: #F2ECE1;
+      --bg-paper: #FAF8F5;
+      --bg-sand: #E6DCCB;
+      --text-ink: #2C2621;
+      --text-muted: #6E655D;
+    }
+
+    body.theme-sepia {
+      --bg-canvas: #EADBC4;
+      --bg-paper: #F4E9D6;
+      --bg-sand: #DECAA9;
+      --text-ink: #33271D;
+      --text-muted: #715F4E;
+    }
+
+    body.theme-night {
+      --bg-canvas: #181512;
+      --bg-paper: #211D19;
+      --bg-sand: #2F2923;
+      --text-ink: #EAE3D9;
+      --text-muted: #A69B8E;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    .linen-texture {
+      background-image:
+        radial-gradient(rgba(197, 160, 89, 0.06) 1px, transparent 0),
+        linear-gradient(90deg, rgba(44, 38, 33, 0.018) 1px, transparent 1px),
+        linear-gradient(rgba(44, 38, 33, 0.018) 1px, transparent 1px);
+      background-size: 28px 28px, 6px 6px, 6px 6px;
+    }
+
+    .morning-sunbeam {
+      background:
+        radial-gradient(ellipse 75% 55% at 78% 12%, rgba(255, 244, 214, 0.85) 0%, rgba(197, 160, 89, 0.16) 42%, transparent 72%),
+        radial-gradient(circle at 18% 25%, rgba(255, 250, 240, 0.65) 0%, transparent 55%);
+    }
+
+    body.theme-night .morning-sunbeam {
+      background:
+        radial-gradient(ellipse 75% 55% at 78% 12%, rgba(197, 160, 89, 0.14) 0%, rgba(197, 160, 89, 0.04) 45%, transparent 72%);
+    }
+
+    .paper-card {
+      background-color: var(--bg-paper);
+      border: 1px solid rgba(197, 160, 89, 0.24);
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .bible-spine-left {
+      background: linear-gradient(to right, var(--bg-paper) 88%, rgba(44, 38, 33, 0.06) 100%);
+    }
+
+    .bible-spine-right {
+      background: linear-gradient(to left, var(--bg-paper) 88%, rgba(44, 38, 33, 0.07) 100%);
+    }
+
+    body.theme-night .bible-spine-left {
+      background: linear-gradient(to right, var(--bg-paper) 88%, rgba(0, 0, 0, 0.35) 100%);
+    }
+
+    body.theme-night .bible-spine-right {
+      background: linear-gradient(to left, var(--bg-paper) 88%, rgba(0, 0, 0, 0.4) 100%);
+    }
+
+    .scripture-flow {
+      font-family: 'Lora', Georgia, serif;
+      font-size: var(--scripture-size);
+      line-height: var(--scripture-leading);
+    }
+
+    /* Capitular dourada no primeiro versículo */
+    .verse-first-dropcap::first-letter {
+      float: left;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 3.65em;
+      line-height: 0.82;
+      padding-top: 4px;
+      padding-right: 12px;
+      padding-bottom: 2px;
+      color: #C5A059;
+      font-weight: 700;
+    }
+
+    .verse-block {
+      border-radius: 10px;
+      padding: 6px 10px;
+      margin: 0 -10px;
+      transition: background-color 0.22s ease, box-shadow 0.22s ease;
+      cursor: pointer;
+    }
+
+    .verse-block:hover {
+      background-color: rgba(197, 160, 89, 0.09);
+    }
+
+    .verse-block.verse-highlighted {
+      background-color: rgba(197, 160, 89, 0.20);
+      box-shadow: inset 3px 0 0 #C5A059;
+    }
+
+    .verse-block.verse-flash {
+      animation: targetPulse 2.4s ease-out;
+    }
+
+    @keyframes targetPulse {
+      0% { background-color: rgba(197, 160, 89, 0.42); box-shadow: inset 4px 0 0 #B08A3E; }
+      70% { background-color: rgba(197, 160, 89, 0.18); }
+      100% { background-color: transparent; }
+    }
+
+    .verse-fade-enter {
+      animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg-canvas);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(197, 160, 89, 0.45);
+      border-radius: 9999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B08A3E;
+    }
+
+    mark.scripture-mark {
+      background-color: rgba(197, 160, 89, 0.32);
+      color: inherit;
+      padding: 0 3px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body class="theme-linen linen-texture min-h-screen flex flex-col antialiased selection:bg-gold/30">
+
+  <!-- ======================================================================
+       BARRA SUPERIOR EDITORIAL
+       ====================================================================== -->
+  <header class="sticky top-0 z-40 backdrop-blur-md border-b border-gold/20 transition-colors" style="background-color: color-mix(in srgb, var(--bg-paper) 86%, transparent);">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#D5B572] to-[#B08A3E] flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/>
+            <path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight block leading-none">Palavra Viva</span>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-warmgray font-medium block mt-0.5">Edição BL-AL</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-1.5 bg-linen/70 p-1 rounded-full border border-gold/20">
+        <button onclick="scrollToSection('leitor')" class="px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide hover:bg-gold/15 transition-colors">
+          Leitura Bíblica
+        </button>
+        <button onclick="openBookDrawer()" class="px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide hover:bg-gold/15 transition-colors">
+          66 Livros
+        </button>
+        <button onclick="scrollToSection('versiculo-dia-section')" class="px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide hover:bg-gold/15 transition-colors">
+          Versículo do Dia
+        </button>
+        <button onclick="openBookmarksModal()" class="px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide hover:bg-gold/15 transition-colors flex items-center gap-1.5">
+          <span>Favoritos</span>
+          <span id="nav-bookmarks-count" class="px-1.5 py-0.5 bg-gold/20 text-gold-dark rounded-full text-[10px]">0</span>
+        </button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button onclick="focusSearchBar()" title="Buscar nas Escrituras" class="p-2.5 rounded-xl border border-gold/25 hover:border-gold hover:bg-gold/10 transition-all flex items-center gap-2 text-xs font-medium">
+          <svg class="w-4 h-4 text-gold-dark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <span class="hidden sm:inline">Buscar</span>
+        </button>
+
+        <button onclick="openImportModal()" title="Acervo Local & Importador" class="p-2.5 rounded-xl border border-gold/25 hover:border-gold hover:bg-gold/10 transition-all flex items-center gap-1.5 text-xs font-medium">
+          <svg class="w-4 h-4 text-gold-dark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/>
+          </svg>
+          <span class="hidden lg:inline">Acervo Local</span>
+        </button>
+
+        <!-- Seletor de Tema -->
+        <div class="flex items-center rounded-xl border border-gold/25 p-0.5 bg-paper/70" title="Tema de Leitura">
+          <button onclick="setReadingTheme('linen')" id="btn-theme-linen" class="w-7 h-7 rounded-lg flex items-center justify-center text-xs transition-all bg-gold text-white" title="Linho Matinal">☀️</button>
+          <button onclick="setReadingTheme('sepia')" id="btn-theme-sepia" class="w-7 h-7 rounded-lg flex items-center justify-center text-xs transition-all opacity-70 hover:opacity-100" title="Pergaminho Sépia">📜</button>
+          <button onclick="setReadingTheme('night')" id="btn-theme-night" class="w-7 h-7 rounded-lg flex items-center justify-center text-xs transition-all opacity-70 hover:opacity-100" title="Leitura Noturna">🌙</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       HERO — LUZ MATINAL EM LINHO E OURO + VERSÍCULO DO DIA
+       ====================================================================== -->
+  <section id="top" class="relative morning-sunbeam pt-10 pb-14 sm:pt-16 sm:pb-20 px-4 sm:px-6 border-b border-gold/20 overflow-hidden">
+    <div class="pointer-events-none absolute -top-24 -right-24 w-[520px] h-[520px] opacity-35">
+      <svg viewBox="0 0 400 400" fill="none">
+        <circle cx="280" cy="120" r="180" stroke="#C5A059" stroke-width="0.6" stroke-dasharray="4 6"/>
+        <circle cx="280" cy="120" r="120" stroke="#C5A059" stroke-width="0.8"/>
+        <line x1="280" y1="120" x2="20" y2="260" stroke="#C5A059" stroke-width="0.5"/>
+        <line x1="280" y1="120" x2="90" y2="350" stroke="#C5A059" stroke-width="0.5"/>
+        <line x1="280" y1="120" x2="180" y2="390" stroke="#C5A059" stroke-width="0.5"/>
+      </svg>
+    </div>
+
+    <div class="max-w-6xl mx-auto relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+
+        <!-- Coluna Esquerda: Título e Busca Inteligente -->
+        <div class="lg:col-span-6 text-center lg:text-left space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-paper/90 border border-gold/30 shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+            <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-dark">Bíblia Sagrada • Edição BL-AL Linguagem Atual</span>
+          </div>
+
+          <h1 class="font-serif text-5xl sm:text-6xl lg:text-[4.25rem] font-bold tracking-tight leading-[1.04]">
+            Palavra <span class="italic font-semibold text-gold-dark">Viva</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-warmgray max-w-xl mx-auto lg:mx-0 leading-relaxed font-normal">
+            Uma leitura serena sob luz matinal. Navegue pelos 66 livros canônicos, salte direto para referências ou pesquise palavras no banco local com favoritos e notas pessoais.
+          </p>
+
+          <!-- Barra de Busca com Lupa -->
+          <div class="relative max-w-xl mx-auto lg:mx-0 pt-1">
+            <div class="paper-card rounded-2xl p-1.5 shadow-editorial flex items-center gap-2 focus-within:ring-2 focus-within:ring-gold/50 transition-all">
+              <div class="pl-3.5 text-gold-dark flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+                </svg>
+              </div>
+              <input
+                id="smart-search-input"
+                type="text"
+                autocomplete="off"
+                placeholder="Ex: João 3:16, Gênesis 1, Salmos 23, Apocalipse 21 ou palavra..."
+                class="w-full bg-transparent py-2.5 px-2 text-sm sm:text-base focus:outline-none placeholder:text-warmgray/65"
+              />
+              <button
+                id="clear-search-btn"
+                onclick="clearSearch()"
+                class="hidden p-1.5 text-warmgray hover:text-espresso rounded-lg"
+                title="Limpar busca"
+              >
+                ✕
+              </button>
+              <button
+                onclick="executeSmartSearch()"
+                class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#C5A059] to-[#B08A3E] text-white text-xs sm:text-sm font-semibold tracking-wide shadow-sm hover:shadow-gold-glow active:scale-[0.99] transition-all shrink-0"
+              >
+                Pesquisar
+              </button>
+            </div>
+
+            <!-- Atalhos Rápidos -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-1.5 mt-3 text-xs">
+              <span class="text-warmgray/80 mr-1">Acesso rápido:</span>
+              <button onclick="quickJump('Gênesis 1:1')" class="px-2.5 py-1 rounded-full bg-paper/80 border border-gold/25 hover:border-gold hover:bg-gold/10 transition-colors">Gênesis 1</button>
+              <button onclick="quickJump('Gênesis 2:1')" class="px-2.5 py-1 rounded-full bg-paper/80 border border-gold/25 hover:border-gold hover:bg-gold/10 transition-colors">Gênesis 2</button>
+              <button onclick="quickJump('Gênesis 3:1')" class="px-2.5 py-1 rounded-full bg-paper/80 border border-gold/25 hover:border-gold hover:bg-gold/10 transition-colors">Gênesis 3</button>
+              <button onclick="quickJump('Salmos 23:1')" class="px-2.5 py-1 rounded-full bg-paper/80 border border-gold/25 hover:border-gold hover:bg-gold/10 transition-colors">Salmos 23</button>
+              <button onclick="quickJump('João 3:16')" class="px-2.5 py-1 rounded-full bg-paper/80 border border-gold/25 hover:border-gold hover:bg-gold/10 transition-colors">João 3:16</button>
+              <button onclick="quickJump('Apocalipse 21:1')" class="px-2.5 py-1 rounded-full bg-paper/80 border border-gold/25 hover:border-gold hover:bg-gold/10 transition-colors">Apocalipse 21</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coluna Direita: Bíblia Aberta + Card Versículo do Dia -->
+        <div class="lg:col-span-6">
+          <div class="relative mx-auto max-w-xl">
+            <div class="absolute -inset-3 rounded-[2rem] bg-gradient-to-tr from-gold/20 via-amber-100/40 to-gold/10 blur-xl opacity-80 pointer-events-none"></div>
+
+            <div class="relative rounded-3xl p-2 sm:p-3 bg-gradient-to-b from-[#DFC58E]/40 to-[#B08A3E]/25 border border-gold/40 shadow-editorial">
+              <div class="grid grid-cols-1 sm:grid-cols-2 rounded-2xl overflow-hidden border border-gold/25">
+
+                <!-- Página Esquerda: Panorama Canônico -->
+                <div class="bible-spine-left p-5 sm:p-6 flex flex-col justify-between border-b sm:border-b-0 sm:border-r border-gold/20">
+                  <div>
+                    <div class="flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-warmgray mb-3">
+                      <span>Cânon Bíblico</span>
+                      <span class="text-gold-dark font-semibold">BL-AL</span>
+                    </div>
+                    <p class="font-serif italic text-xl sm:text-2xl leading-snug mb-3">
+                      “A Palavra permanece firme e ilumina a caminhada diária com sabedoria e esperança.”
+                    </p>
+                    <div class="w-12 h-[1.5px] bg-gold/60 my-3"></div>
+                    <p class="text-xs text-warmgray leading-relaxed">
+                      39 livros no Antigo Testamento e 27 no Novo Testamento (1.189 capítulos) armazenados localmente no navegador.
+                    </p>
+                  </div>
+
+                  <div class="mt-5 pt-3 border-t border-gold/15 flex items-center justify-between text-[11px] text-warmgray">
+                    <span>66 Livros • 1.189 Cap.</span>
+                    <button onclick="openBookDrawer()" class="text-gold-dark font-semibold hover:underline">Explorar Índice →</button>
+                  </div>
+                </div>
+
+                <!-- Página Direita: Versículo do Dia Aleatório -->
+                <div id="versiculo-dia-section" class="bible-spine-right p-5 sm:p-6 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between mb-3">
+                      <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-gold-dark">
+                        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/></svg>
+                        Versículo do Dia
+                      </span>
+                      <button onclick="copyDailyVerse()" title="Copiar Versículo do Dia" class="p-1.5 rounded-lg hover:bg-gold/15 text-warmgray hover:text-gold-dark transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                        </svg>
+                      </button>
+                    </div>
+
+                    <div id="daily-verse-container" class="min-h-[116px] flex flex-col justify-center">
+                      <blockquote id="daily-verse-text" class="font-scripture text-sm sm:text-[15px] leading-relaxed italic">
+                        “No início, Deus criou os céus e a terra, estabelecendo ordem, luz e vida sobre toda a criação.”
+                      </blockquote>
+                      <cite id="daily-verse-ref" class="not-italic block mt-2.5 text-xs font-bold tracking-wide text-gold-dark">
+                        Gênesis 1:1 (BL-AL)
+                      </cite>
+                    </div>
+                  </div>
+
+                  <div class="mt-5 pt-3 border-t border-gold/15 flex flex-wrap items-center gap-2">
+                    <button
+                      onclick="generateRandomVerse()"
+                      class="flex-1 py-2 px-3 rounded-xl bg-gold/15 hover:bg-gold/25 text-gold-dark font-semibold text-xs transition-all flex items-center justify-center gap-1.5 active:scale-[0.98]"
+                    >
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>
+                      </svg>
+                      Sortear Versículo
+                    </button>
+                    <button
+                      onclick="openDailyVerseChapter()"
+                      class="py-2 px-3 rounded-xl border border-gold/35 hover:border-gold text-xs font-semibold transition-colors"
+                      title="Ir direto para o capítulo inteiro"
+                    >
+                      Ir ao Capítulo
+                    </button>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       PAINEL DE RESULTADOS DA BUSCA
+       ====================================================================== -->
+  <section id="search-results-section" class="hidden max-w-5xl w-full mx-auto px-4 sm:px-6 pt-8">
+    <div class="paper-card rounded-3xl p-5 sm:p-7 shadow-editorial">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-gold/20">
+        <div>
+          <span class="text-[11px] uppercase tracking-[0.18em] text-gold-dark font-bold">Busca Instantânea</span>
+          <h2 id="search-results-heading" class="font-serif text-2xl sm:text-3xl font-bold mt-0.5">Resultados</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="search-testament-filter" onchange="executeSmartSearch()" class="px-3 py-2 rounded-xl border border-gold/30 bg-transparent text-xs font-medium focus:outline-none focus:border-gold">
+            <option value="ALL">Toda a Bíblia (66 Livros)</option>
+            <option value="AT">Antigo Testamento (39)</option>
+            <option value="NT">Novo Testamento (27)</option>
+          </select>
+          <button onclick="clearSearch()" class="px-3.5 py-2 rounded-xl bg-linen hover:bg-sand text-xs font-semibold transition-colors">
+            Fechar Busca
+          </button>
+        </div>
+      </div>
+
+      <div id="search-results-list" class="mt-4 divide-y divide-gold/15 max-h-[460px] overflow-y-auto pr-1"></div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       LEITOR CONTÍNUO DE CAPÍTULO INTEIRO
+       ====================================================================== -->
+  <main id="leitor" class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+    <!-- Controles do Leitor -->
+    <div class="paper-card rounded-2xl p-3 sm:p-4 mb-6 shadow-sm flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2 flex-wrap">
+        <button
+          onclick="openBookDrawer()"
+          class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#C5A059] to-[#B08A3E] text-white font-semibold text-sm shadow-sm hover:shadow-gold-glow transition-all flex items-center gap-2"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+          </svg>
+          <span id="current-book-label">Gênesis</span>
+          <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+
+        <div class="relative">
+          <select
+            id="chapter-quick-select"
+            onchange="selectChapterFromDropdown(this.value)"
+            aria-label="Selecionar Capítulo"
+            class="appearance-none pl-3.5 pr-8 py-2.5 rounded-xl border border-gold/30 bg-transparent font-semibold text-sm cursor-pointer hover:border-gold focus:outline-none"
+          ></select>
+          <span class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-gold-dark text-xs">▼</span>
+        </div>
+
+        <span id="testament-badge" class="hidden sm:inline-block px-2.5 py-1 rounded-lg bg-gold/10 text-gold-dark text-[11px] font-semibold tracking-wide">
+          Antigo Testamento
+        </span>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <button onclick="adjustFontSize(-0.08)" title="Diminuir Fonte" class="w-9 h-9 rounded-xl border border-gold/25 hover:border-gold hover:bg-gold/10 text-xs font-bold transition-colors">
+          A-
+        </button>
+        <button onclick="adjustFontSize(0.08)" title="Aumentar Fonte" class="w-9 h-9 rounded-xl border border-gold/25 hover:border-gold hover:bg-gold/10 text-sm font-bold transition-colors">
+          A+
+        </button>
+        <button onclick="toggleLineSpacing()" title="Alternar Espaçamento de Linha" class="px-3 h-9 rounded-xl border border-gold/25 hover:border-gold hover:bg-gold/10 text-xs font-medium transition-colors flex items-center gap-1">
+          <svg class="w-4 h-4 text-gold-dark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 10H7M21 6H3M21 14H3M21 18H7"/>
+          </svg>
+          <span class="hidden md:inline">Espaço</span>
+        </button>
+        <button onclick="openAddVerseModal()" title="Adicionar ou Editar Versículo / Nota" class="px-3 h-9 rounded-xl border border-gold/25 hover:border-gold hover:bg-gold/10 text-xs font-medium transition-colors flex items-center gap-1">
+          <span class="text-gold-dark font-bold">+</span>
+          <span class="hidden md:inline">Nota / Texto</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Folha de Papel Algodão do Capítulo -->
+    <article class="paper-card rounded-[2rem] px-6 py-9 sm:px-12 sm:py-14 shadow-page relative">
+      <header class="text-center max-w-xl mx-auto pb-8 mb-8 border-b border-gold/25">
+        <p id="reader-book-subtitle" class="text-[11px] uppercase tracking-[0.24em] text-gold-dark font-bold mb-2">
+          O Primeiro Livro • Pentateuco
+        </p>
+        <h2 id="reader-chapter-title" class="font-serif text-4xl sm:text-5xl font-bold tracking-tight">
+          Gênesis 1
+        </h2>
+        <p id="reader-chapter-theme" class="font-serif italic text-lg text-warmgray mt-2">
+          A Criação e a Ordem Inicial
+        </p>
+      </header>
+
+      <div id="verses-scroll-container" class="scripture-flow space-y-3.5 max-w-2xl mx-auto"></div>
+
+      <!-- Barra Flutuante ao Selecionar um Versículo -->
+      <div id="verse-action-toolbar" class="hidden sticky bottom-4 mt-8 mx-auto max-w-md rounded-2xl p-2.5 bg-espresso text-paper shadow-editorial border border-gold/40 flex items-center justify-between gap-2 z-30">
+        <span id="selected-verse-badge" class="text-xs font-semibold pl-2 text-gold-light truncate">Gênesis 1:1</span>
+        <div class="flex items-center gap-1.5">
+          <button onclick="toggleBookmarkSelectedVerse()" id="btn-bookmark-verse" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-gold hover:text-espresso text-xs font-semibold transition-colors">
+            ★ Favoritar
+          </button>
+          <button onclick="copySelectedVerse()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-gold hover:text-espresso text-xs font-semibold transition-colors">
+            Copiar
+          </button>
+          <button onclick="openEditSelectedVerse()" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-gold hover:text-espresso text-xs font-semibold transition-colors" title="Nota ou Edição">
+            ✎
+          </button>
+          <button onclick="clearVerseSelection()" class="px-2 py-1.5 text-xs opacity-70 hover:opacity-100">✕</button>
+        </div>
+      </div>
+
+      <!-- Navegação Anterior / Próximo Capítulo -->
+      <footer class="mt-12 pt-8 border-t border-gold/25 flex items-center justify-between gap-4">
+        <button
+          id="btn-prev-chapter"
+          onclick="navigateChapter(-1)"
+          class="flex items-center gap-2.5 px-4 sm:px-5 py-3 rounded-2xl border border-gold/30 hover:border-gold hover:bg-gold/10 transition-all text-left group disabled:opacity-35 disabled:pointer-events-none"
+        >
+          <span class="text-gold-dark group-hover:-translate-x-1 transition-transform">←</span>
+          <div>
+            <span class="block text-[10px] uppercase tracking-widest text-warmgray">Anterior</span>
+            <span id="prev-chapter-label" class="text-xs sm:text-sm font-semibold">Capítulo Anterior</span>
+          </div>
+        </button>
+
+        <button
+          onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+          class="hidden sm:flex flex-col items-center text-[11px] text-warmgray hover:text-gold-dark transition-colors"
+        >
+          <span>↑ Topo</span>
+        </button>
+
+        <button
+          id="btn-next-chapter"
+          onclick="navigateChapter(1)"
+          class="flex items-center gap-2.5 px-4 sm:px-5 py-3 rounded-2xl border border-gold/30 hover:border-gold hover:bg-gold/10 transition-all text-right group disabled:opacity-35 disabled:pointer-events-none"
+        >
+          <div>
+            <span class="block text-[10px] uppercase tracking-widest text-warmgray">Próximo</span>
+            <span id="next-chapter-label" class="text-xs sm:text-sm font-semibold">Gênesis 2</span>
+          </div>
+          <span class="text-gold-dark group-hover:translate-x-1 transition-transform">→</span>
+        </button>
+      </footer>
+    </article>
+  </main>
+
+  <!-- ======================================================================
+       RODAPÉ EDITORIAL
+       ====================================================================== -->
+  <footer class="border-t border-gold/20 py-10 px-4 sm:px-6 mt-auto" style="background-color: color-mix(in srgb, var(--bg-paper) 75%, transparent);">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-warmgray">
+      <div class="flex items-center gap-2.5">
+        <span class="font-serif text-lg font-bold">Palavra Viva</span>
+        <span>•</span>
+        <span>Bíblia Sagrada Edição BL-AL (Linguagem Atual)</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <span id="db-status-footer" class="inline-flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+          PalavraVivaDB Ativo
+        </span>
+        <button onclick="openImportModal()" class="text-gold-dark font-semibold hover:underline">
+          Importar JSON / TXT / PDF
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       MODAL 1: SELETOR DOS 66 LIVROS & CAPÍTULOS
+       ====================================================================== -->
+  <div id="book-drawer-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/50 backdrop-blur-sm">
+    <div class="paper-card w-full max-w-4xl max-h-[88vh] rounded-3xl shadow-editorial flex flex-col overflow-hidden">
+      <div class="p-5 sm:p-6 border-b border-gold/20 flex items-center justify-between gap-4">
+        <div>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-gold-dark font-bold">Cânon Completo • 66 Livros • 1.189 Capítulos</span>
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold">Selecionar Livro & Capítulo</h3>
+        </div>
+        <button onclick="closeModal('book-drawer-modal')" class="w-9 h-9 rounded-full border border-gold/30 hover:bg-gold/15 flex items-center justify-center text-sm">✕</button>
+      </div>
+
+      <div class="px-5 sm:px-6 pt-4 pb-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-2 flex-wrap">
+          <button id="tab-all-books" onclick="filterBookDrawer('ALL')" class="px-3.5 py-1.5 rounded-xl bg-gold text-white text-xs font-semibold">Todos (66)</button>
+          <button id="tab-at-books" onclick="filterBookDrawer('AT')" class="px-3.5 py-1.5 rounded-xl border border-gold/30 text-xs font-semibold hover:bg-gold/10">Antigo Testamento (39)</button>
+          <button id="tab-nt-books" onclick="filterBookDrawer('NT')" class="px-3.5 py-1.5 rounded-xl border border-gold/30 text-xs font-semibold hover:bg-gold/10">Novo Testamento (27)</button>
+        </div>
+        <input
+          id="book-filter-input"
+          type="text"
+          oninput="renderBookGrid()"
+          placeholder="Filtrar livro (ex: Salmos, João)..."
+          class="px-3.5 py-1.5 rounded-xl border border-gold/30 bg-transparent text-xs focus:outline-none focus:border-gold"
+        />
+      </div>
+
+      <div class="p-5 sm:p-6 overflow-y-auto flex-1">
+        <div id="drawer-books-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5"></div>
+
+        <div id="drawer-chapters-view" class="hidden">
+          <div class="flex items-center justify-between mb-4 pb-3 border-b border-gold/20">
+            <button onclick="backToBooksGrid()" class="text-xs font-semibold text-gold-dark hover:underline flex items-center gap-1">
+              ← Voltar para todos os livros
+            </button>
+            <h4 id="drawer-selected-book-title" class="font-serif text-2xl font-bold">Gênesis</h4>
+          </div>
+          <div id="drawer-chapters-grid" class="grid grid-cols-5 sm:grid-cols-8 md:grid-cols-10 gap-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 2: IMPORTADOR LOCAL (.JSON, .TXT, .PDF) & ESTATÍSTICAS DB
+       ====================================================================== -->
+  <div id="import-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/50 backdrop-blur-sm">
+    <div class="paper-card w-full max-w-2xl max-h-[90vh] rounded-3xl shadow-editorial flex flex-col overflow-hidden">
+      <div class="p-5 sm:p-6 border-b border-gold/20 flex items-center justify-between">
+        <div>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-gold-dark font-bold">Banco Local IndexedDB (PalavraVivaDB)</span>
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold">Acervo & Importador de Arquivos</h3>
+        </div>
+        <button onclick="closeModal('import-modal')" class="w-9 h-9 rounded-full border border-gold/30 hover:bg-gold/15 flex items-center justify-center text-sm">✕</button>
+      </div>
+
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-5 text-sm">
+        <div class="grid grid-cols-3 gap-3 text-center">
+          <div class="p-3.5 rounded-2xl bg-linen/70 border border-gold/20">
+            <span id="stat-books" class="font-serif text-2xl font-bold text-gold-dark block">66</span>
+            <span class="text-[11px] text-warmgray">Livros Canônicos</span>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-linen/70 border border-gold/20">
+            <span id="stat-chapters" class="font-serif text-2xl font-bold text-gold-dark block">0</span>
+            <span class="text-[11px] text-warmgray">Capítulos Carregados</span>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-linen/70 border border-gold/20">
+            <span id="stat-verses" class="font-serif text-2xl font-bold text-gold-dark block">0</span>
+            <span class="text-[11px] text-warmgray">Versículos no DB</span>
+          </div>
+        </div>
+
+        <p class="text-xs text-warmgray leading-relaxed">
+          O banco <strong>PalavraVivaDB</strong> inicia com todos os <strong>66 livros (1.189 capítulos)</strong>, capítulos-chave estruturados (incluindo <strong>Gênesis 1–3</strong>, <strong>Salmos 23</strong>, <strong>João 3</strong> e <strong>Apocalipse 21</strong>) e versículos de referência em outros livros. Você pode importar seus próprios arquivos <strong>.json</strong>, <strong>.txt</strong> ou <strong>.pdf</strong> diretamente no navegador.
+        </p>
+
+        <label class="block border-2 border-dashed border-gold/40 hover:border-gold rounded-2xl p-6 text-center cursor-pointer transition-colors bg-gold/5">
+          <input type="file" id="bible-file-input" accept=".json,.txt,.pdf" onchange="handleFileImport(event)" class="hidden" />
+          <div class="w-11 h-11 rounded-full bg-gold/15 text-gold-dark mx-auto mb-2.5 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+          </div>
+          <span class="font-semibold block">Selecionar arquivo local (.json, .txt ou .pdf)</span>
+          <span class="text-xs text-warmgray block mt-1">Processamento local no navegador sem envio a servidor externo</span>
+        </label>
+
+        <div id="import-progress-box" class="hidden space-y-2">
+          <div class="flex justify-between text-xs font-semibold">
+            <span id="import-status-text">Processando...</span>
+            <span id="import-percent-text">0%</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-sand overflow-hidden">
+            <div id="import-progress-bar" class="h-full bg-gradient-to-r from-[#C5A059] to-[#B08A3E] transition-all duration-200" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-gold/20 flex flex-wrap items-center justify-between gap-2">
+          <button onclick="exportDatabaseJSON()" class="px-4 py-2 rounded-xl border border-gold/35 hover:bg-gold/10 text-xs font-semibold transition-colors">
+            Exportar Backup JSON
+          </button>
+          <button onclick="resetSeedDatabase()" class="px-4 py-2 rounded-xl border border-red-400/40 text-red-700 hover:bg-red-500/10 text-xs font-semibold transition-colors">
+            Restaurar Base Inicial
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 3: NOTA PESSOAL E EDIÇÃO DE VERSÍCULO NO INDEXEDDB
+       ====================================================================== -->
+  <div id="edit-verse-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/50 backdrop-blur-sm">
+    <div class="paper-card w-full max-w-lg rounded-3xl shadow-editorial overflow-hidden">
+      <div class="p-5 border-b border-gold/20 flex items-center justify-between">
+        <div>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-gold-dark font-bold">PalavraVivaDB • Estudo</span>
+          <h3 class="font-serif text-2xl font-bold">Versículo & Nota Pessoal</h3>
+        </div>
+        <button onclick="closeModal('edit-verse-modal')" class="w-8 h-8 rounded-full border border-gold/30 hover:bg-gold/15 flex items-center justify-center text-xs">✕</button>
+      </div>
+      <form onsubmit="saveCustomVerse(event)" class="p-5 space-y-4 text-sm">
+        <div class="grid grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-semibold text-warmgray mb-1">Livro</label>
+            <select id="edit-book-select" class="w-full px-3 py-2 rounded-xl border border-gold/30 bg-transparent text-xs font-semibold"></select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-warmgray mb-1">Capítulo</label>
+            <input id="edit-chapter-input" type="number" min="1" max="150" required class="w-full px-3 py-2 rounded-xl border border-gold/30 bg-transparent text-xs font-semibold" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-warmgray mb-1">Versículo</label>
+            <input id="edit-verse-input" type="number" min="1" max="176" required class="w-full px-3 py-2 rounded-xl border border-gold/30 bg-transparent text-xs font-semibold" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-warmgray mb-1">Texto do Versículo (Linguagem Atual)</label>
+          <textarea id="edit-text-input" rows="4" required class="w-full p-3 rounded-xl border border-gold/30 bg-transparent font-scripture text-sm focus:outline-none focus:border-gold"></textarea>
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-warmgray mb-1">Nota Pessoal (Salva no IndexedDB)</label>
+          <input id="edit-note-input" type="text" placeholder="Escreva sua reflexão ou observação..." class="w-full px-3 py-2 rounded-xl border border-gold/30 bg-transparent text-xs focus:outline-none focus:border-gold" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('edit-verse-modal')" class="px-4 py-2 rounded-xl border border-gold/30 text-xs font-semibold">Cancelar</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-gradient-to-r from-[#C5A059] to-[#B08A3E] text-white text-xs font-semibold shadow-sm">Salvar no IndexedDB</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 4: VERSÍCULOS FAVORITOS
+       ====================================================================== -->
+  <div id="bookmarks-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/50 backdrop-blur-sm">
+    <div class="paper-card w-full max-w-2xl max-h-[85vh] rounded-3xl shadow-editorial flex flex-col overflow-hidden">
+      <div class="p-5 border-b border-gold/20 flex items-center justify-between">
+        <div>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-gold-dark font-bold">Marcadores Salvos</span>
+          <h3 class="font-serif text-2xl font-bold">Versículos Favoritos</h3>
+        </div>
+        <button onclick="closeModal('bookmarks-modal')" class="w-8 h-8 rounded-full border border-gold/30 hover:bg-gold/15 flex items-center justify-center text-xs">✕</button>
+      </div>
+      <div id="bookmarks-list-container" class="p-5 overflow-y-auto space-y-3 flex-1"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       TOAST DE NOTIFICAÇÃO
+       ====================================================================== -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="px-4 py-3 rounded-2xl bg-espresso text-paper border border-gold/40 shadow-editorial text-xs font-medium flex items-center gap-2.5">
+      <span class="w-2 h-2 rounded-full bg-gold"></span>
+      <span id="toast-message">Pronto</span>
+    </div>
+  </div>
+
+  <script>
+    /* ======================================================================
+       1. METADADOS DOS 66 LIVROS CANÔNICOS (1.189 CAPÍTULOS)
+       ====================================================================== */
+    const BIBLE_CANON = [
+      // Antigo Testamento (39 livros - 929 capítulos)
+      { id: 1, name: "Gênesis", abbr: ["gn", "gen", "gên"], testament: "AT", category: "Pentateuco", chapters: 50, subtitle: "O Primeiro Livro • Pentateuco" },
+      { id: 2, name: "Êxodo", abbr: ["ex", "êx", "exo"], testament: "AT", category: "Pentateuco", chapters: 40, subtitle: "Libertação e Aliança • Pentateuco" },
+      { id: 3, name: "Levítico", abbr: ["lv", "lev"], testament: "AT", category: "Pentateuco", chapters: 27, subtitle: "Consagração e Culto • Pentateuco" },
+      { id: 4, name: "Números", abbr: ["nm", "num", "núm"], testament: "AT", category: "Pentateuco", chapters: 36, subtitle: "Caminhada no Deserto • Pentateuco" },
+      { id: 5, name: "Deuteronômio", abbr: ["dt", "deut"], testament: "AT", category: "Pentateuco", chapters: 34, subtitle: "Renovação da Aliança • Pentateuco" },
+      { id: 6, name: "Josué", abbr: ["js", "jos"], testament: "AT", category: "Históricos", chapters: 24, subtitle: "Entrada na Terra Prometida" },
+      { id: 7, name: "Juízes", abbr: ["jz", "jui"], testament: "AT", category: "Históricos", chapters: 21, subtitle: "Tempos de Juízes e Libertação" },
+      { id: 8, name: "Rute", abbr: ["rt", "rut"], testament: "AT", category: "Históricos", chapters: 4, subtitle: "Lealdade e Cuidado Providencial" },
+      { id: 9, name: "1 Samuel", abbr: ["1sm", "1 sm", "1sam"], testament: "AT", category: "Históricos", chapters: 31, subtitle: "Transição e Liderança em Israel" },
+      { id: 10, name: "2 Samuel", abbr: ["2sm", "2 sm", "2sam"], testament: "AT", category: "Históricos", chapters: 24, subtitle: "História do Reinado de Davi" },
+      { id: 11, name: "1 Reis", abbr: ["1rs", "1 rs", "1rei"], testament: "AT", category: "Históricos", chapters: 22, subtitle: "Templo e Crônicas dos Reis" },
+      { id: 12, name: "2 Reis", abbr: ["2rs", "2 rs", "2rei"], testament: "AT", category: "Históricos", chapters: 25, subtitle: "Ministério Profético e Exílio" },
+      { id: 13, name: "1 Crônicas", abbr: ["1cr", "1 cr", "1cro"], testament: "AT", category: "Históricos", chapters: 29, subtitle: "Genealogias e Organização do Culto" },
+      { id: 14, name: "2 Crônicas", abbr: ["2cr", "2 cr", "2cro"], testament: "AT", category: "Históricos", chapters: 36, subtitle: "Reformas e História de Judá" },
+      { id: 15, name: "Esdras", abbr: ["ed", "esd"], testament: "AT", category: "Históricos", chapters: 10, subtitle: "Retorno e Reconstrução" },
+      { id: 16, name: "Neemias", abbr: ["ne", "nee"], testament: "AT", category: "Históricos", chapters: 13, subtitle: "Reerguendo os Muros" },
+      { id: 17, name: "Ester", abbr: ["et", "est"], testament: "AT", category: "Históricos", chapters: 10, subtitle: "Coragem e Preservação" },
+      { id: 18, name: "Jó", abbr: ["jó", "jo"], testament: "AT", category: "Poéticos", chapters: 42, subtitle: "Perseverança e Soberania Divina" },
+      { id: 19, name: "Salmos", abbr: ["sl", "sal", "salmo"], testament: "AT", category: "Poéticos", chapters: 150, subtitle: "Oração, Louvor e Confiança" },
+      { id: 20, name: "Provérbios", abbr: ["pv", "pro", "prov"], testament: "AT", category: "Poéticos", chapters: 31, subtitle: "Sabedoria Prática para a Vida" },
+      { id: 21, name: "Eclesiastes", abbr: ["ec", "ecl"], testament: "AT", category: "Poéticos", chapters: 12, subtitle: "Reflexões sobre o Tempo e o Sentido" },
+      { id: 22, name: "Cantares", abbr: ["ct", "cant", "cânticos"], testament: "AT", category: "Poéticos", chapters: 8, subtitle: "Poema de Amor e Fidelidade" },
+      { id: 23, name: "Isaías", abbr: ["is", "isa"], testament: "AT", category: "Profetas Maiores", chapters: 66, subtitle: "Consolo, Justiça e Esperança" },
+      { id: 24, name: "Jeremias", abbr: ["jr", "jer"], testament: "AT", category: "Profetas Maiores", chapters: 52, subtitle: "Chamado à Conversão e Nova Aliança" },
+      { id: 25, name: "Lamentações", abbr: ["lm", "lam"], testament: "AT", category: "Profetas Maiores", chapters: 5, subtitle: "Lamento e Fidelidade de Deus" },
+      { id: 26, name: "Ezequiel", abbr: ["ez", "eze"], testament: "AT", category: "Profetas Maiores", chapters: 48, subtitle: "Visões e Renovação Interior" },
+      { id: 27, name: "Daniel", abbr: ["dn", "dan"], testament: "AT", category: "Profetas Maiores", chapters: 12, subtitle: "Fidelidade e Reino Eterno" },
+      { id: 28, name: "Oséias", abbr: ["os", "ose"], testament: "AT", category: "Profetas Menores", chapters: 14, subtitle: "Amor Constante e Restauração" },
+      { id: 29, name: "Joel", abbr: ["jl", "joe"], testament: "AT", category: "Profetas Menores", chapters: 3, subtitle: "Arrependimento e Renovação do Espírito" },
+      { id: 30, name: "Amós", abbr: ["am", "amo"], testament: "AT", category: "Profetas Menores", chapters: 9, subtitle: "Justiça Social e Retidão" },
+      { id: 31, name: "Obadias", abbr: ["ob", "oba"], testament: "AT", category: "Profetas Menores", chapters: 1, subtitle: "Justiça e Soberania das Nações" },
+      { id: 32, name: "Jonas", abbr: ["jn", "jon"], testament: "AT", category: "Profetas Menores", chapters: 4, subtitle: "Compaixão e Alcance Universal" },
+      { id: 33, name: "Miquéias", abbr: ["mq", "miq"], testament: "AT", category: "Profetas Menores", chapters: 7, subtitle: "Justiça, Misericórdia e Humildade" },
+      { id: 34, name: "Naum", abbr: ["na", "nau"], testament: "AT", category: "Profetas Menores", chapters: 3, subtitle: "Refúgio na Angústia" },
+      { id: 35, name: "Habacuque", abbr: ["hc", "hab"], testament: "AT", category: "Profetas Menores", chapters: 3, subtitle: "Confiança e Fé em Meio às Dúvidas" },
+      { id: 36, name: "Sofonias", abbr: ["sf", "sof"], testament: "AT", category: "Profetas Menores", chapters: 3, subtitle: "Purificação e Alegria" },
+      { id: 37, name: "Ageu", abbr: ["ag", "age"], testament: "AT", category: "Profetas Menores", chapters: 2, subtitle: "Edificação e Presença de Deus" },
+      { id: 38, name: "Zacarias", abbr: ["zc", "zac"], testament: "AT", category: "Profetas Menores", chapters: 14, subtitle: "Visões de Esperança e Paz" },
+      { id: 39, name: "Malaquias", abbr: ["ml", "mal"], testament: "AT", category: "Profetas Menores", chapters: 4, subtitle: "Fidelidade na Aliança" },
+
+      // Novo Testamento (27 livros - 260 capítulos)
+      { id: 40, name: "Mateus", abbr: ["mt", "mat"], testament: "NT", category: "Evangelhos", chapters: 28, subtitle: "O Reino dos Céus e os Ensinos de Jesus" },
+      { id: 41, name: "Marcos", abbr: ["mc", "mar"], testament: "NT", category: "Evangelhos", chapters: 16, subtitle: "Ministério Dinâmico e Serviço" },
+      { id: 42, name: "Lucas", abbr: ["lc", "luc"], testament: "NT", category: "Evangelhos", chapters: 24, subtitle: "Compaixão, Oração e Boas Novas" },
+      { id: 43, name: "João", abbr: ["jo", "joão", "joa"], testament: "NT", category: "Evangelhos", chapters: 21, subtitle: "Luz, Verdade e Vida Eterna" },
+      { id: 44, name: "Atos", abbr: ["at", "ato"], testament: "NT", category: "Histórico NT", chapters: 28, subtitle: "Expansão da Igreja pelo Espírito" },
+      { id: 45, name: "Romanos", abbr: ["rm", "rom"], testament: "NT", category: "Cartas Paulinas", chapters: 16, subtitle: "Graça, Justiça e Paz com Deus" },
+      { id: 46, name: "1 Coríntios", abbr: ["1co", "1 co", "1cor"], testament: "NT", category: "Cartas Paulinas", chapters: 16, subtitle: "Unidade, Dons e o Caminho do Amor" },
+      { id: 47, name: "2 Coríntios", abbr: ["2co", "2 co", "2cor"], testament: "NT", category: "Cartas Paulinas", chapters: 13, subtitle: "Consolo e Força na Fragilidade" },
+      { id: 48, name: "Gálatas", abbr: ["gl", "gal"], testament: "NT", category: "Cartas Paulinas", chapters: 6, subtitle: "Liberdade e Vida no Espírito" },
+      { id: 49, name: "Efésios", abbr: ["ef", "efe"], testament: "NT", category: "Cartas Paulinas", chapters: 6, subtitle: "Graça, Unidade e Armadura Espiritual" },
+      { id: 50, name: "Filipenses", abbr: ["fp", "fil"], testament: "NT", category: "Cartas Paulinas", chapters: 4, subtitle: "Alegria, Contentamento e Paz" },
+      { id: 51, name: "Colossenses", abbr: ["cl", "col"], testament: "NT", category: "Cartas Paulinas", chapters: 4, subtitle: "Plenitude e Vida em Cristo" },
+      { id: 52, name: "1 Tessalonicenses", abbr: ["1ts", "1 ts", "1tes"], testament: "NT", category: "Cartas Paulinas", chapters: 5, subtitle: "Esperança, Fé e Trabalho no Amor" },
+      { id: 53, name: "2 Tessalonicenses", abbr: ["2ts", "2 ts", "2tes"], testament: "NT", category: "Cartas Paulinas", chapters: 3, subtitle: "Firmeza e Encorajamento" },
+      { id: 54, name: "1 Timóteo", abbr: ["1tm", "1 tm", "1tim"], testament: "NT", category: "Cartas Pastorais", chapters: 6, subtitle: "Cuidado Pastoral e Integridade" },
+      { id: 55, name: "2 Timóteo", abbr: ["2tm", "2 tm", "2tim"], testament: "NT", category: "Cartas Pastorais", chapters: 4, subtitle: "Perseverança na Palavra e na Fé" },
+      { id: 56, name: "Tito", abbr: ["tt", "tit"], testament: "NT", category: "Cartas Pastorais", chapters: 3, subtitle: "Sã Doutrina e Boas Obras" },
+      { id: 57, name: "Filemom", abbr: ["fm", "flm"], testament: "NT", category: "Cartas Pastorais", chapters: 1, subtitle: "Reconciliação e Acolhimento" },
+      { id: 58, name: "Hebreus", abbr: ["hb", "heb"], testament: "NT", category: "Cartas Gerais", chapters: 13, subtitle: "Firmeza na Nova e Superior Aliança" },
+      { id: 59, name: "Tiago", abbr: ["tg", "tia"], testament: "NT", category: "Cartas Gerais", chapters: 5, subtitle: "Sabedoria e Fé Demonstrada em Obras" },
+      { id: 60, name: "1 Pedro", abbr: ["1pe", "1 pe", "1ped"], testament: "NT", category: "Cartas Gerais", chapters: 5, subtitle: "Esperança Viva e Conduta Piedosa" },
+      { id: 61, name: "2 Pedro", abbr: ["2pe", "2 pe", "2ped"], testament: "NT", category: "Cartas Gerais", chapters: 3, subtitle: "Crescimento na Graça e Verdade" },
+      { id: 62, name: "1 João", abbr: ["1jo", "1 jo", "1joa"], testament: "NT", category: "Cartas Gerais", chapters: 5, subtitle: "Comunhão na Luz e no Amor" },
+      { id: 63, name: "2 João", abbr: ["2jo", "2 jo", "2joa"], testament: "NT", category: "Cartas Gerais", chapters: 1, subtitle: "Caminhar na Verdade e no Amor" },
+      { id: 64, name: "3 João", abbr: ["3jo", "3 jo", "3joa"], testament: "NT", category: "Cartas Gerais", chapters: 1, subtitle: "Hospitalidade e Fidelidade à Verdade" },
+      { id: 65, name: "Judas", abbr: ["jd", "jud"], testament: "NT", category: "Cartas Gerais", chapters: 1, subtitle: "Guardar-se no Amor de Deus" },
+      { id: 66, name: "Apocalipse", abbr: ["ap", "apo", "apoc"], testament: "NT", category: "Profético", chapters: 22, subtitle: "Vitória Final, Renovação e Nova Criação" }
+    ];
+
+    /* ======================================================================
+       2. CAPÍTULOS INICIAIS E VERSÍCULOS DE REFERÊNCIA (LINGUAGEM ATUAL)
+       ====================================================================== */
+    const BL_AL_SEED_CHAPTERS = {
+      "Gênesis|1": {
+        theme: "A Criação e a Ordem Inicial",
+        verses: [
+          "No princípio, Deus criou os céus e a terra, estabelecendo ordem, luz e vida sobre toda a criação.",
+          "A terra ainda não tinha forma nem estrutura, e a escuridão cobria as profundezas, enquanto o Espírito de Deus pairava sobre as águas.",
+          "Deus disse: “Que exista luz!” E a luz passou a existir.",
+          "Deus percebeu que a luz era boa e separou a luz da escuridão.",
+          "Deus chamou a luz de “dia” e a escuridão de “noite”. Passaram-se a tarde e a manhã: esse foi o primeiro dia.",
+          "Em seguida, Deus ordenou que houvesse uma abóbada no meio das águas, separando as águas de cima das águas de baixo.",
+          "Deus formou essa abóbada e dividiu as águas inferiores das superiores, e assim se cumpriu.",
+          "Deus chamou a abóbada de “céu”. Passaram-se a tarde e a manhã: esse foi o segundo dia.",
+          "Deus determinou que as águas debaixo do céu se reunissem num só lugar, para que aparecesse a porção seca, e assim aconteceu.",
+          "Deus chamou a porção seca de “terra” e o conjunto das águas de “mares”, e viu que era bom.",
+          "Depois, Deus ordenou que a terra fizesse brotar vegetação: plantas com sementes e árvores frutíferas segundo a sua espécie.",
+          "A terra produziu plantas com sementes e árvores com frutos conforme a sua espécie, e Deus viu que era bom.",
+          "Passaram-se a tarde e a manhã: esse foi o terceiro dia.",
+          "Deus disse que houvesse luzeiros no céu para separar o dia da noite, marcando estações, dias e anos.",
+          "Esses luzeiros deveriam brilhar no firmamento para iluminar a terra, e assim ocorreu.",
+          "Deus fez os dois grandes luzeiros — o maior para governar o dia e o menor para governar a noite — e também as estrelas.",
+          "Colocou-os no firmamento celeste para iluminar a terra,",
+          "governar o dia e a noite e separar a luz das trevas, e viu que era bom.",
+          "Passaram-se a tarde e a manhã: esse foi o quarto dia.",
+          "Deus ordenou que as águas se enchessem de seres vivos e que aves voassem sobre a terra, sob o firmamento.",
+          "Deus criou os grandes animais marinhos e todos os seres vivos que se movem nas águas, bem como todas as aves, segundo as suas espécies.",
+          "Deus os abençoou dizendo que se multiplicassem e enchessem os mares e que as aves se multiplicassem na terra.",
+          "Passaram-se a tarde e a manhã: esse foi o quinto dia.",
+          "Deus ordenou que a terra produzisse seres vivos segundo as suas espécies: animais domésticos, animais que rastejam e animais selvagens.",
+          "Deus fez os animais selvagens, os animais domésticos e os que rastejam sobre o solo, cada um conforme a sua espécie, e viu que era bom.",
+          "Então Deus disse: “Façamos o ser humano à nossa imagem, conforme a nossa semelhança, para que cuide e domine sobre toda a criação da terra.”",
+          "Assim Deus criou o ser humano à sua imagem; à imagem de Deus o criou, homem e mulher os criou.",
+          "Deus os abençoou e disse: “Sejam férteis, multipliquem-se, encham a terra, cuidem dela e exerçam domínio responsável sobre os seres vivos.”",
+          "Deus também disse: “Entrego a vocês todas as plantas que dão sementes e todas as árvores frutíferas para servirem de alimento.”",
+          "E a todos os animais da terra, às aves e aos seres que rastejam, dou toda erva verde como alimento, e assim se fez.",
+          "Deus contemplou tudo o que havia feito e viu que era muito bom. Passaram-se a tarde e a manhã: esse foi o sexto dia."
+        ]
+      },
+      "Gênesis|2": {
+        theme: "O Descanso do Sétimo Dia e o Jardim",
+        verses: [
+          "Assim os céus, a terra e tudo o que neles há foram concluídos.",
+          "No sétimo dia, Deus encerrou a obra que havia realizado e descansou de todo o seu trabalho criador.",
+          "Deus abençoou o sétimo dia e o consagrou, pois nele descansou de toda a criação.",
+          "Esta é a história da formação dos céus e da terra, quando o Senhor Deus os fez.",
+          "Ainda não havia arbustos no campo nem plantas brotando, pois ainda não chovia sobre a terra e não havia quem cultivasse o solo,",
+          "mas uma neblina subia da terra e regava toda a superfície.",
+          "Então o Senhor Deus formou o ser humano do pó da terra, soprou em suas narinas o fôlego de vida, e ele se tornou um ser vivente.",
+          "O Senhor Deus plantou um jardim no Éden, a leste, e ali colocou o ser humano que havia formado.",
+          "Fez brotar do solo todo tipo de árvore agradável aos olhos e boa para alimento, incluindo a árvore da vida e a árvore do conhecimento do bem e do mal.",
+          "Um rio saía do Éden para regar o jardim e dali se dividia em quatro braços.",
+          "O primeiro chamava-se Pisom, que contorna a terra de Havilá, onde há ouro.",
+          "O ouro daquela região é de boa qualidade, e lá também existem resina aromática e pedra de ônix.",
+          "O segundo rio chamava-se Giom, que percorre toda a terra de Cuxe.",
+          "O terceiro rio chamava-se Tigre, a leste da Assíria, e o quarto rio era o Eufrates.",
+          "O Senhor Deus colocou o homem no jardim para cultivar e guardar esse espaço.",
+          "E deu-lhe esta orientação: “Você pode comer livremente de qualquer árvore do jardim,",
+          "mas não deve comer da árvore do conhecimento do bem e do mal, pois, se comer dela, certamente morrerá.”",
+          "Então o Senhor Deus disse: “Não é bom que o ser humano esteja só; farei alguém que lhe corresponda e o auxilie.”",
+          "Da terra o Senhor Deus formou os animais selvagens e as aves e os trouxe ao homem para ver como ele os chamaria.",
+          "O homem deu nome a todos os animais domésticos, às aves e aos animais selvagens, mas ainda não havia encontrado uma companhia correspondente.",
+          "Então o Senhor Deus fez o homem cair em sono profundo, retirou uma de suas costelas e fechou o lugar com carne.",
+          "Com essa costela, o Senhor Deus formou a mulher e a trouxe até o homem.",
+          "O homem disse: “Esta, sim, é osso dos meus ossos e carne da minha carne; será chamada mulher, porque do homem foi tirada.”",
+          "Por isso, o homem deixará pai e mãe e se unirá à sua mulher, e os dois se tornarão uma só carne.",
+          "Ambos, o homem e a mulher, estavam nus e não sentiam vergonha."
+        ]
+      },
+      "Gênesis|3": {
+        theme: "A Escolha no Jardim e Suas Consequências",
+        verses: [
+          "A serpente era o mais astuto dos animais selvagens que o Senhor Deus havia feito e perguntou à mulher: “É verdade que Deus proibiu vocês de comer de qualquer árvore do jardim?”",
+          "A mulher respondeu: “Podemos comer do fruto das árvores do jardim,",
+          "mas Deus disse que não devemos comer nem tocar no fruto da árvore que está no meio do jardim, para não morrermos.”",
+          "A serpente insistiu: “Vocês não morrerão de fato;",
+          "Deus sabe que, quando comerem desse fruto, os olhos de vocês se abrirão e vocês serão como Deus, conhecendo o bem e o mal.”",
+          "Vendo que a árvore parecia boa para alimento, atraente aos olhos e desejável para obter entendimento, a mulher colheu do fruto, comeu e também deu ao marido, que comeu com ela.",
+          "Imediatamente os olhos de ambos se abriram, perceberam que estavam nus e costuraram folhas de figueira para se cobrir.",
+          "Ao ouvirem a presença do Senhor Deus andando pelo jardim na brisa do dia, o homem e a mulher se esconderam entre as árvores.",
+          "O Senhor Deus chamou o homem e perguntou: “Onde está você?”",
+          "Ele respondeu: “Ouvi a tua voz no jardim, fiquei com medo porque estava nu e me escondi.”",
+          "Deus perguntou: “Quem disse que você estava nu? Você comeu da árvore da qual eu proibi que comesse?”",
+          "O homem respondeu: “A mulher que me deste para estar comigo deu-me do fruto, e eu comi.”",
+          "Então o Senhor Deus perguntou à mulher: “Por que você fez isso?” E ela respondeu: “A serpente me enganou, e eu comi.”",
+          "O Senhor Deus declarou à serpente: “Por causa disso, você será maldita entre todos os animais; rastejará sobre o ventre e comerá pó todos os dias da sua vida.”",
+          "“Estabelecerei inimizade entre você e a mulher, e entre a sua descendência e o descendente dela; este ferirá a sua cabeça, e você ferirá o calcanhar dele.”",
+          "À mulher ele disse: “Multiplicarei as suas dores e dificuldades na gravidez; com dor você dará à luz filhos, e o seu desejo será para o seu marido, e ele governará sobre você.”",
+          "Ao homem disse: “Porque você deu ouvidos à sua mulher e comeu da árvore proibida, a terra será difícil de cultivar por sua causa; com esforço você tirará dela o sustento todos os dias.”",
+          "“Ela produzirá espinhos e ervas daninhas, e você comerá das plantas do campo.”",
+          "“Com o suor do seu rosto você comerá o seu pão, até voltar à terra de onde foi tirado, pois do pó veio e ao pó voltará.”",
+          "O homem chamou sua mulher de Eva, por ser a mãe de todos os viventes.",
+          "O Senhor Deus fez roupas de pele para o homem e para a mulher e os vestiu.",
+          "Então disse o Senhor Deus: “Agora o ser humano se tornou como um de nós, conhecendo o bem e o mal; que não estenda a mão para tomar também da árvore da vida e viver para sempre.”",
+          "Por isso, o Senhor Deus o enviou para fora do jardim do Éden a fim de cultivar a terra de onde fora tirado.",
+          "Ao deixar o homem fora do jardim, Deus colocou a leste querubins e uma espada flamejante que girava em todas as direções para guardar o caminho da árvore da vida."
+        ]
+      },
+      "Salmos|23": {
+        theme: "Confiança, Cuidado e Paz do Pastor",
+        verses: [
+          "O Senhor é o meu pastor, e nada me faltará.",
+          "Ele me faz repousar em pastos verdejantes e me leva para junto de águas calmas.",
+          "Renova as minhas forças e me guia por caminhos justos, por amor do seu nome.",
+          "Ainda que eu atravesse o vale escuro como a morte, não temerei perigo algum, pois estás comigo; teu cajado e teu bordão me trazem segurança.",
+          "Preparas uma mesa diante de mim na presença dos meus adversários, unges a minha cabeça com óleo e fazes transbordar o meu cálice.",
+          "Certamente a bondade e a misericórdia me acompanharão todos os dias da minha vida, e habitarei na casa do Senhor para sempre."
+        ]
+      },
+      "João|3": {
+        theme: "Renascimento Espiritual e Amor que Salva",
+        verses: [
+          "Havia um fariseu chamado Nicodemos, líder entre os judeus,",
+          "que foi falar com Jesus durante a noite e disse: “Mestre, sabemos que vieste da parte de Deus como professor, pois ninguém faz os sinais que fazes se Deus não estiver com ele.”",
+          "Jesus respondeu: “Em verdade lhe afirmo que, se alguém não nascer de novo, não pode ver o Reino de Deus.”",
+          "Nicodemos perguntou: “Como pode alguém nascer sendo velho? Não pode voltar ao ventre da mãe para nascer pela segunda vez.”",
+          "Jesus explicou: “Em verdade lhe digo que, se alguém não nascer da água e do Espírito, não pode entrar no Reino de Deus.”",
+          "“O que nasce da carne é carne, mas o que nasce do Espírito é espírito.”",
+          "“Não se admire por eu dizer que vocês precisam nascer de novo.”",
+          "“O vento sopra onde quer; você ouve o som dele, mas não sabe de onde vem nem para onde vai; assim é todo aquele que nasce do Espírito.”",
+          "Nicodemos perguntou novamente: “Como pode acontecer uma coisa dessas?”",
+          "Jesus disse: “Você é mestre em Israel e não compreende essas realidades?”",
+          "“Em verdade lhe digo que falamos do que conhecemos e testemunhamos o que vimos, mas vocês não acolhem o nosso testemunho.”",
+          "“Se vocês não creem quando falo de coisas terrenas, como crerão se falar de coisas celestiais?”",
+          "“Ninguém subiu ao céu, a não ser aquele que desceu do céu, o Filho do Homem.”",
+          "“Assim como Moisés levantou a serpente no deserto, também é necessário que o Filho do Homem seja levantado,”",
+          "“para que todo aquele que nele crer tenha a vida eterna.”",
+          "Porque Deus amou o mundo de tal maneira que entregou o seu Filho único, para que todo aquele que nele crer não pereça, mas tenha a vida eterna.",
+          "Pois Deus enviou o seu Filho ao mundo não para condenar o mundo, mas para que o mundo fosse salvo por meio dele.",
+          "Quem crê nele não é condenado, mas quem não crê já está condenado, por não crer no nome do Filho único de Deus.",
+          "O juízo consiste nisto: a luz veio ao mundo, mas as pessoas amaram mais as trevas do que a luz, porque as suas obras eram más.",
+          "Todo aquele que pratica o mal rejeita a luz e não se aproxima dela, para que suas obras não sejam expostas.",
+          "Mas quem pratica a verdade aproxima-se da luz, para que se veja que suas obras são feitas em Deus."
+        ]
+      },
+      "Apocalipse|21": {
+        theme: "Novo Céu, Nova Terra e Presença Plena",
+        verses: [
+          "Então vi um novo céu e uma nova terra, pois o primeiro céu e a primeira terra haviam passado, e o mar já não existia.",
+          "Vi a Cidade Santa, a nova Jerusalém, que descia do céu, da parte de Deus, preparada como uma noiva adornada para o seu noivo.",
+          "Ouvi uma voz forte vinda do trono que dizia: “Agora a habitação de Deus está com a humanidade; ele morará com eles, serão o seu povo, e o próprio Deus estará com eles.”",
+          "Ele enxugará toda lágrima dos olhos deles; não haverá mais morte, nem luto, nem choro, nem dor, pois as coisas antigas passaram.",
+          "Aquele que estava sentado no trono disse: “Estou fazendo novas todas as coisas.” E acrescentou: “Escreva, pois estas palavras são fiéis e verdadeiras.”",
+          "Disse-me ainda: “Está feito. Eu sou o Alfa e o Ômega, o Princípio e o Fim; a quem tem sede darei de beber gratuitamente da fonte da água da vida.”",
+          "Quem vencer herdará estas coisas, e eu serei o seu Deus e ele será meu filho.",
+          "Quanto aos covardes, aos incrédulos, aos corrompidos, aos assassinos, aos imorais, aos que praticam feitiçaria, aos idólatras e a todos os mentirosos, o destino deles será o lago de fogo e enxofre, que é a segunda morte.",
+          "Veio um dos sete anjos que tinham as sete taças cheias das últimas pragas e disse: “Venha, mostrarei a noiva, a esposa do Cordeiro.”",
+          "Ele me levou em Espírito a um grande e alto monte e mostrou-me a Cidade Santa, Jerusalém, descendo do céu da parte de Deus.",
+          "Ela resplandecia com a glória de Deus, e o seu brilho era semelhante ao de uma pedra preciosa, como jaspe cristalino.",
+          "Tinha uma muralha grande e alta com doze portas, e nas portas doze anjos, com os nomes das doze tribos de Israel inscritos.",
+          "Havia três portas ao leste, três ao norte, três ao sul e três ao oeste.",
+          "A muralha da cidade tinha doze fundamentos, sobre os quais estavam os nomes dos doze apóstolos do Cordeiro.",
+          "Aquele que falava comigo tinha uma vara de ouro para medir a cidade, suas portas e sua muralha.",
+          "A cidade tinha formato quadrado, com comprimento igual à largura; ele a mediu com a vara e encontrou doze mil estádios, sendo iguais o comprimento, a largura e a altura.",
+          "Mediu também a muralha e encontrou cento e quarenta e quatro côvados, medida humana que era também a do anjo.",
+          "A muralha era de jaspe, e a cidade era de ouro puro, semelhante a vidro límpido.",
+          "Os fundamentos da muralha eram adornados com toda sorte de pedras preciosas: o primeiro de jaspe, o segundo de safira, o terceiro de calcedônia, o quarto de esmeralda,",
+          "o quinto de sardônica, o sexto de sárdio, o sétimo de crisólito, o oitavo de berilo, o nono de topázio, o décimo de crisópraso, o décimo primeiro de jacinto e o décimo segundo de ametista.",
+          "As doze portas eram doze pérolas, cada porta feita de uma única pérola, e a praça da cidade era de ouro puro, transparente como vidro.",
+          "Não vi templo nela, pois o Senhor Deus Todo-Poderoso e o Cordeiro são o seu templo.",
+          "A cidade não precisa de sol nem de lua para iluminá-la, pois a glória de Deus a ilumina, e o Cordeiro é a sua lâmpada.",
+          "As nações caminharão à luz dela, e os reis da terra trarão para ela a sua glória.",
+          "Suas portas não se fecharão durante o dia, pois ali não haverá noite.",
+          "E trarão a ela a glória e a honra das nações.",
+          "Nada impuro entrará nela, nem quem pratique abominação ou mentira, mas apenas os que estão inscritos no livro da vida do Cordeiro."
+        ]
+      }
+    };
+
+    /* ======================================================================
+       3. GERADOR ESTRUTURADO DE VERSÍCULOS DE REFERÊNCIA PARA OUTROS LIVROS
+       ====================================================================== */
+    function buildStructuredSampleChapters() {
+      const chapters = { ...BL_AL_SEED_CHAPTERS };
+      const highlights = [
+        { book: "Êxodo", chapter: 20, theme: "Mandamentos e Vida em Comunidade", verses: [
+          "Deus falou todas estas palavras, apresentando os princípios da aliança para a vida comunitária.",
+          "Honra teu pai e tua mãe, para que tenhas vida longa na terra que o Senhor teu Deus te dá.",
+          "Não matarás, preservando o valor da vida humana criada à imagem de Deus.",
+          "Não adulterarás, guardando a fidelidade e o respeito nas alianças.",
+          "Não furtarás, respeitando o próximo e o fruto do trabalho.",
+          "Não dirás falso testemunho contra o teu próximo, cultivando a verdade e a integridade."
+        ]},
+        { book: "Provérbios", chapter: 3, theme: "Confiança, Sabedoria e Retidão", verses: [
+          "Filho meu, não te esqueças do meu ensino, e o teu coração guarde os meus mandamentos.",
+          "Confia no Senhor de todo o teu coração e não te estribes no teu próprio entendimento.",
+          "Reconhece-o em todos os teus caminhos, e ele endireitará as tuas veredas.",
+          "Não sejas sábio aos teus próprios olhos; teme ao Senhor e aparta-te do mal.",
+          "Bem-aventurado o homem que acha sabedoria e o homem que adquire conhecimento."
+        ]},
+        { book: "Isaías", chapter: 40, theme: "Consolo e Renovação das Forças", verses: [
+          "Consolai, consolai o meu povo, diz o vosso Deus.",
+          "Uma voz clama: No deserto preparai o caminho do Senhor; endireitai no ermo vereda a nosso Deus.",
+          "Ergue a tua voz com força, ó anunciadora; ergue-a, não temas, e dize às cidades: Eis aqui o vosso Deus.",
+          "Como pastor apascentará o seu rebanho; entre os braços recolherá os cordeirinhos e os levará no seu regaço.",
+          "Ele dá força ao cansado e multiplica as energias ao que não tem nenhum vigor.",
+          "Os que esperam no Senhor renovam as suas forças, sobem com asas como águias, correm e não se cansam."
+        ]},
+        { book: "Mateus", chapter: 5, theme: "Bem-Aventuranças e Luz no Mundo", verses: [
+          "Bem-aventurados os humildes de espírito, porque deles é o Reino dos Céus.",
+          "Bem-aventurados os que choram, porque serão consolados.",
+          "Bem-aventurados os mansos, porque herdarão a terra.",
+          "Bem-aventurados os que têm fome e sede de justiça, porque serão fartos.",
+          "Bem-aventurados os misericordiosos, porque alcançarão misericórdia.",
+          "Bem-aventurados os limpos de coração, porque verão a Deus.",
+          "Bem-aventurados os pacificadores, porque serão chamados filhos de Deus.",
+          "Vós sois a luz do mundo; não se pode esconder uma cidade edificada sobre um monte."
+        ]},
+        { book: "Romanos", chapter: 8, theme: "Vida no Espírito e Amor Inseparável", verses: [
+          "Portanto, agora nenhuma condenação há para os que estão em Cristo Jesus.",
+          "Sabemos que todas as coisas cooperam para o bem daqueles que amam a Deus, daqueles que são chamados segundo o seu propósito.",
+          "Que diremos, pois, a estas coisas? Se Deus é por nós, quem será contra nós?",
+          "Em todas estas coisas, porém, somos mais que vencedores, por meio daquele que nos amou.",
+          "Nem a morte, nem a vida, nem alturas, nem profundezas poderão nos separar do amor de Deus."
+        ]},
+        { book: "1 Coríntios", chapter: 13, theme: "O Caminho Excelente do Amor", verses: [
+          "O amor é paciente, é benigno; o amor não arde em ciúmes, não se ufana, não se ensoberbece.",
+          "Não se conduz de forma inconveniente, não procura os seus interesses, não se exaspera, não se ressente do mal.",
+          "Tudo sofre, tudo crê, tudo espera, tudo suporta. O amor jamais acaba.",
+          "Agora, pois, permanecem a fé, a esperança e o amor, estes três; porém o maior destes é o amor."
+        ]},
+        { book: "Filipenses", chapter: 4, theme: "Alegria, Paz e Pensamentos Retos", verses: [
+          "Alegrai-vos sempre no Senhor; outra vez digo: alegrai-vos.",
+          "Seja a vossa moderação conhecida de todos os homens. Perto está o Senhor.",
+          "Não andeis ansiosos de coisa alguma; em tudo, porém, sejam conhecidas, diante de Deus, as vossas petições, pela oração e pela súplica, com ação de graças.",
+          "E a paz de Deus, que excede todo o entendimento, guardará o vosso coração e a vossa mente em Cristo Jesus.",
+          "Tudo o que é verdadeiro, respeitável, justo, puro, amável e de boa fama, nisso pensai."
+        ]}
+      ];
+
+      highlights.forEach((h) => {
+        chapters[`${h.book}|${h.chapter}`] = {
+          theme: h.theme,
+          verses: h.verses
+        };
+      });
+
+      // Adiciona versículos estruturados de referência para os demais livros canônicos (cap. 1)
+      BIBLE_CANON.forEach((b) => {
+        const key = `${b.name}|1`;
+        if (!chapters[key]) {
+          chapters[key] = {
+            theme: `${b.category} • Capítulo Introdutório`,
+            verses: [
+              `Abertura de ${b.name} (${b.category}), inserido na estrutura canônica da edição BL-AL em linguagem atual.`,
+              `Registro inicial deste livro que compõe o cânon bíblico, reunindo ensinamentos, relatos e orientações para a vida.`,
+              `Convite à leitura contínua deste capítulo e à meditação em seus princípios essenciais.`
+            ]
+          };
+        }
+      });
+
+      return chapters;
+    }
+
+    /* ======================================================================
+       4. BANCO INDEXEDDB: PalavraVivaDB
+       ====================================================================== */
+    const DB_NAME = "PalavraVivaDB";
+    const DB_VERSION = 1;
+    let dbInstance = null;
+
+    function openDatabase() {
+      return new Promise((resolve, reject) => {
+        if (dbInstance) return resolve(dbInstance);
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+        request.onupgradeneeded = (event) => {
+          const db = event.target.result;
+          if (!db.objectStoreNames.contains("books")) {
+            db.createObjectStore("books", { keyPath: "id" });
+          }
+          if (!db.objectStoreNames.contains("verses")) {
+            const vStore = db.createObjectStore("verses", { keyPath: "key" });
+            vStore.createIndex("book", "book", { unique: false });
+            vStore.createIndex("bookChapter", "bookChapter", { unique: false });
+            vStore.createIndex("testament", "testament", { unique: false });
+          }
+          if (!db.objectStoreNames.contains("bookmarks")) {
+            db.createObjectStore("bookmarks", { keyPath: "key" });
+          }
+          if (!db.objectStoreNames.contains("meta")) {
+            db.createObjectStore("meta", { keyPath: "id" });
+          }
+        };
+
+        request.onsuccess = (event) => {
+          dbInstance = event.target.result;
+          resolve(dbInstance);
+        };
+        request.onerror = (event) => reject(event.target.error);
+      });
+    }
+
+    async function seedInitialDatabaseIfNeeded(forceReset = false) {
+      const db = await openDatabase();
+      const txCheck = db.transaction(["books", "verses"], "readonly");
+      const bookCount = await new Promise((res) => {
+        const req = txCheck.objectStore("books").count();
+        req.onsuccess = () => res(req.result);
+      });
+      const verseCount = await new Promise((res) => {
+        const req = txCheck.objectStore("verses").count();
+        req.onsuccess = () => res(req.result);
+      });
+
+      if (!forceReset && bookCount === 66 && verseCount > 0) {
+        return;
+      }
+
+      const structuredChapters = buildStructuredSampleChapters();
+      const tx = db.transaction(["books", "verses", "meta"], "readwrite");
+      const booksStore = tx.objectStore("books");
+      const versesStore = tx.objectStore("verses");
+      const metaStore = tx.objectStore("meta");
+
+      if (forceReset) {
+        booksStore.clear();
+        versesStore.clear();
+        metaStore.clear();
+      }
+
+      for (const b of BIBLE_CANON) {
+        booksStore.put(b);
+      }
+
+      for (const [bookChapter, data] of Object.entries(structuredChapters)) {
+        const [bookName, chapterStr] = bookChapter.split("|");
+        const chapterNum = parseInt(chapterStr, 10);
+        const bookMeta = BIBLE_CANON.find((b) => b.name === bookName);
+        if (!bookMeta) continue;
+
+        metaStore.put({
+          id: `theme|${bookName}|${chapterNum}`,
+          theme: data.theme
+        });
+
+        data.verses.forEach((text, idx) => {
+          const verseNum = idx + 1;
+          versesStore.put({
+            key: `${bookName}|${chapterNum}|${verseNum}`,
+            bookId: bookMeta.id,
+            book: bookName,
+            testament: bookMeta.testament,
+            chapter: chapterNum,
+            bookChapter: `${bookName}|${chapterNum}`,
+            verse: verseNum,
+            text,
+            note: ""
+          });
+        });
+      }
+
+      return new Promise((resolve, reject) => {
+        tx.oncomplete = () => resolve();
+        tx.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    async function getChapterVersesFromDB(bookName, chapterNum) {
+      const db = await openDatabase();
+      return new Promise((resolve) => {
+        const tx = db.transaction(["verses", "meta"], "readonly");
+        const index = tx.objectStore("verses").index("bookChapter");
+        const req = index.getAll(`${bookName}|${chapterNum}`);
+        const themeReq = tx.objectStore("meta").get(`theme|${bookName}|${chapterNum}`);
+
+        let verses = [];
+        let theme = "";
+
+        req.onsuccess = () => {
+          verses = (req.result || []).sort((a, b) => a.verse - b.verse);
+        };
+        themeReq.onsuccess = () => {
+          theme = themeReq.result ? themeReq.result.theme : "";
+        };
+        tx.oncomplete = () => resolve({ verses, theme });
+      });
+    }
+
+    async function getAllVersesFromDB() {
+      const db = await openDatabase();
+      return new Promise((resolve) => {
+        const tx = db.transaction(["verses"], "readonly");
+        const req = tx.objectStore("verses").getAll();
+        req.onsuccess = () => resolve(req.result || []);
+      });
+    }
+
+    async function getDatabaseStats() {
+      const verses = await getAllVersesFromDB();
+      const chapterSet = new Set(verses.map((v) => v.bookChapter));
+      return {
+        books: 66,
+        chapters: chapterSet.size,
+        verses: verses.length
+      };
+    }
+
+    /* ======================================================================
+       5. ESTADO E RENDERIZAÇÃO DO LEITOR CONTÍNUO
+       ====================================================================== */
+    const appState = {
+      currentBook: "Gênesis",
+      currentChapter: 1,
+      selectedVerseKey: null,
+      dailyVerse: {
+        book: "Gênesis",
+        chapter: 1,
+        verse: 1,
+        text: "No princípio, Deus criou os céus e a terra, estabelecendo ordem, luz e vida sobre toda a criação."
+      },
+      scriptureSizeRem: 1.15,
+      spaciousLeading: true,
+      drawerTestamentFilter: "ALL",
+      bookmarksSet: new Set()
+    };
+
+    async function loadBookmarksSet() {
+      const db = await openDatabase();
+      return new Promise((resolve) => {
+        const tx = db.transaction(["bookmarks"], "readonly");
+        const req = tx.objectStore("bookmarks").getAll();
+        req.onsuccess = () => {
+          appState.bookmarksSet = new Set((req.result || []).map((b) => b.key));
+          document.getElementById("nav-bookmarks-count").textContent = appState.bookmarksSet.size;
+          resolve(req.result || []);
+        };
+      });
+    }
+
+    async function renderChapter(bookName, chapterNum, targetVerseNum = null, smoothScrollToReader = false) {
+      const bookMeta = BIBLE_CANON.find((b) => b.name === bookName) || BIBLE_CANON[0];
+      const safeChapter = Math.min(Math.max(1, parseInt(chapterNum, 10) || 1), bookMeta.chapters);
+
+      appState.currentBook = bookMeta.name;
+      appState.currentChapter = safeChapter;
+      clearVerseSelection();
+
+      document.getElementById("current-book-label").textContent = bookMeta.name;
+      document.getElementById("testament-badge").textContent =
+        bookMeta.testament === "AT" ? "Antigo Testamento" : "Novo Testamento";
+      document.getElementById("reader-book-subtitle").textContent = bookMeta.subtitle;
+      document.getElementById("reader-chapter-title").textContent = `${bookMeta.name} ${safeChapter}`;
+
+      const chSelect = document.getElementById("chapter-quick-select");
+      chSelect.innerHTML = "";
+      for (let c = 1; c <= bookMeta.chapters; c++) {
+        const opt = document.createElement("option");
+        opt.value = c;
+        opt.textContent = `Capítulo ${c}`;
+        if (c === safeChapter) opt.selected = true;
+        chSelect.appendChild(opt);
+      }
+
+      const { verses, theme } = await getChapterVersesFromDB(bookMeta.name, safeChapter);
+      document.getElementById("reader-chapter-theme").textContent = theme || "Edição BL-AL • Linguagem Atual";
+
+      const container = document.getElementById("verses-scroll-container");
+      container.innerHTML = "";
+
+      if (verses.length > 0) {
+        verses.forEach((v, idx) => {
+          const isBookmarked = appState.bookmarksSet.has(v.key);
+          const p = document.createElement("p");
+          p.id = `verse-el-${v.verse}`;
+          p.className = `verse-block relative ${idx === 0 ? "verse-first-dropcap" : ""}`;
+          p.onclick = () => selectVerse(v);
+
+          const numSpan = document.createElement("sup");
+          numSpan.className = "font-sans text-[11px] font-bold text-gold-dark mr-1.5 select-none";
+          numSpan.textContent = v.verse;
+
+          const textSpan = document.createElement("span");
+          textSpan.textContent = v.text;
+
+          p.appendChild(numSpan);
+          p.appendChild(textSpan);
+
+          if (isBookmarked) {
+            const star = document.createElement("span");
+            star.className = "ml-1.5 text-xs text-gold-dark";
+            star.title = "Versículo Favoritado";
+            star.textContent = "★";
+            p.appendChild(star);
+          }
+
+          if (v.note) {
+            const noteBadge = document.createElement("span");
+            noteBadge.className = "block mt-1.5 pl-3 border-l-2 border-gold/60 font-sans text-xs italic text-warmgray";
+            noteBadge.textContent = `Nota pessoal: ${v.note}`;
+            p.appendChild(noteBadge);
+          }
+
+          container.appendChild(p);
+        });
+      } else {
+        container.innerHTML = `
+          <div class="rounded-2xl border border-gold/30 bg-linen/50 p-6 sm:p-8 text-center space-y-4 font-sans">
+            <h3 class="font-serif text-2xl font-bold">${bookMeta.name} ${safeChapter}</h3>
+            <p class="text-xs sm:text-sm text-warmgray max-w-md mx-auto leading-relaxed">
+              Capítulo registrado na estrutura de 1.189 capítulos do banco local. Você pode importar um arquivo (.json, .txt ou .pdf) ou adicionar versículos e notas manualmente.
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+              <button onclick="openImportModal()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#C5A059] to-[#B08A3E] text-white text-xs font-semibold shadow-sm">
+                Importar Arquivo Local
+              </button>
+              <button onclick="openAddVerseModal('${bookMeta.name}', ${safeChapter}, 1)" class="px-4 py-2.5 rounded-xl border border-gold/35 hover:bg-gold/10 text-xs font-semibold">
+                + Adicionar Versículo / Nota
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      updateBottomNavButtons(bookMeta, safeChapter);
+
+      if (targetVerseNum) {
+        setTimeout(() => {
+          const targetEl = document.getElementById(`verse-el-${targetVerseNum}`);
+          if (targetEl) {
+            targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+            targetEl.classList.add("verse-flash");
+          }
+        }, 120);
+      } else if (smoothScrollToReader) {
+        scrollToSection("leitor");
+      }
+    }
+
+    function updateBottomNavButtons(bookMeta, chapterNum) {
+      const prevBtn = document.getElementById("btn-prev-chapter");
+      const nextBtn = document.getElementById("btn-next-chapter");
+      const prevLabel = document.getElementById("prev-chapter-label");
+      const nextLabel = document.getElementById("next-chapter-label");
+
+      if (chapterNum > 1) {
+        prevBtn.disabled = false;
+        prevLabel.textContent = `${bookMeta.name} ${chapterNum - 1}`;
+      } else if (bookMeta.id > 1) {
+        const prevBook = BIBLE_CANON[bookMeta.id - 2];
+        prevBtn.disabled = false;
+        prevLabel.textContent = `${prevBook.name} ${prevBook.chapters}`;
+      } else {
+        prevBtn.disabled = true;
+        prevLabel.textContent = "Início";
+      }
+
+      if (chapterNum < bookMeta.chapters) {
+        nextBtn.disabled = false;
+        nextLabel.textContent = `${bookMeta.name} ${chapterNum + 1}`;
+      } else if (bookMeta.id < 66) {
+        const nextBook = BIBLE_CANON[bookMeta.id];
+        nextBtn.disabled = false;
+        nextLabel.textContent = `${nextBook.name} 1`;
+      } else {
+        nextBtn.disabled = true;
+        nextLabel.textContent = "Fim";
+      }
+    }
+
+    function navigateChapter(delta) {
+      const bookMeta = BIBLE_CANON.find((b) => b.name === appState.currentBook);
+      if (!bookMeta) return;
+
+      const targetCh = appState.currentChapter + delta;
+      if (targetCh >= 1 && targetCh <= bookMeta.chapters) {
+        renderChapter(bookMeta.name, targetCh, null, true);
+      } else if (delta < 0 && bookMeta.id > 1) {
+        const prevBook = BIBLE_CANON[bookMeta.id - 2];
+        renderChapter(prevBook.name, prevBook.chapters, null, true);
+      } else if (delta > 0 && bookMeta.id < 66) {
+        const nextBook = BIBLE_CANON[bookMeta.id];
+        renderChapter(nextBook.name, 1, null, true);
+      }
+    }
+
+    function selectChapterFromDropdown(ch) {
+      renderChapter(appState.currentBook, parseInt(ch, 10), null, false);
+    }
+
+    /* ======================================================================
+       6. SELEÇÃO DE VERSÍCULO, FAVORITOS E CÓPIA
+       ====================================================================== */
+    function selectVerse(verseObj) {
+      document.querySelectorAll(".verse-highlighted").forEach((el) => el.classList.remove("verse-highlighted"));
+
+      if (appState.selectedVerseKey === verseObj.key) {
+        clearVerseSelection();
+        return;
+      }
+
+      appState.selectedVerseKey = verseObj.key;
+      const el = document.getElementById(`verse-el-${verseObj.verse}`);
+      if (el) el.classList.add("verse-highlighted");
+
+      const toolbar = document.getElementById("verse-action-toolbar");
+      document.getElementById("selected-verse-badge").textContent = `${verseObj.book} ${verseObj.chapter}:${verseObj.verse}`;
+      const isFav = appState.bookmarksSet.has(verseObj.key);
+      document.getElementById("btn-bookmark-verse").textContent = isFav ? "★ Favoritado" : "☆ Favoritar";
+      toolbar.classList.remove("hidden");
+    }
+
+    function clearVerseSelection() {
+      appState.selectedVerseKey = null;
+      document.querySelectorAll(".verse-highlighted").forEach((el) => el.classList.remove("verse-highlighted"));
+      document.getElementById("verse-action-toolbar").classList.add("hidden");
+    }
+
+    async function toggleBookmarkSelectedVerse() {
+      if (!appState.selectedVerseKey) return;
+      const db = await openDatabase();
+      const key = appState.selectedVerseKey;
+
+      const txRead = db.transaction(["verses"], "readonly");
+      const verseObj = await new Promise((res) => {
+        const r = txRead.objectStore("verses").get(key);
+        r.onsuccess = () => res(r.result);
+      });
+      if (!verseObj) return;
+
+      const tx = db.transaction(["bookmarks"], "readwrite");
+      const store = tx.objectStore("bookmarks");
+
+      if (appState.bookmarksSet.has(key)) {
+        store.delete(key);
+        appState.bookmarksSet.delete(key);
+        showToast("Removido dos favoritos");
+      } else {
+        store.put({
+          key: verseObj.key,
+          book: verseObj.book,
+          chapter: verseObj.chapter,
+          verse: verseObj.verse,
+          text: verseObj.text,
+          savedAt: new Date().toISOString()
+        });
+        appState.bookmarksSet.add(key);
+        showToast("Salvo nos favoritos");
+      }
+
+      await loadBookmarksSet();
+      renderChapter(appState.currentBook, appState.currentChapter);
+    }
+
+    async function copySelectedVerse() {
+      if (!appState.selectedVerseKey) return;
+      const db = await openDatabase();
+      const tx = db.transaction(["verses"], "readonly");
+      const verseObj = await new Promise((res) => {
+        const r = tx.objectStore("verses").get(appState.selectedVerseKey);
+        r.onsuccess = () => res(r.result);
+      });
+      if (!verseObj) return;
+
+      copyTextFallback(`“${verseObj.text}” — ${verseObj.book} ${verseObj.chapter}:${verseObj.verse} (BL-AL)`);
+      showToast(`Copiado: ${verseObj.book} ${verseObj.chapter}:${verseObj.verse}`);
+    }
+
+    /* ======================================================================
+       7. BUSCA POR REFERÊNCIA DIRETA E BUSCA TEXTUAL COM FILTRO AT/NT
+       ====================================================================== */
+    function normalizeStr(str) {
+      return str
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim();
+    }
+
+    function parseScriptureReference(rawQuery) {
+      const cleaned = rawQuery.trim();
+      const match = cleaned.match(/^([1-3]?\s*[a-zA-ZÀ-ÿ]+)\s+(\d+)(?:[:.,](\d+))?$/);
+      if (!match) return null;
+
+      const bookToken = normalizeStr(match[1]).replace(/\s+/g, "");
+      const chapter = parseInt(match[2], 10);
+      const verse = match[3] ? parseInt(match[3], 10) : null;
+
+      const foundBook = BIBLE_CANON.find((b) => {
+        const normName = normalizeStr(b.name).replace(/\s+/g, "");
+        if (normName === bookToken || normName.startsWith(bookToken)) return true;
+        return b.abbr.some((ab) => normalizeStr(ab).replace(/\s+/g, "") === bookToken);
+      });
+
+      if (!foundBook) return null;
+      return {
+        book: foundBook.name,
+        chapter: Math.min(Math.max(1, chapter), foundBook.chapters),
+        verse
+      };
+    }
+
+    async function executeSmartSearch() {
+      const input = document.getElementById("smart-search-input");
+      const query = input.value.trim();
+      const clearBtn = document.getElementById("clear-search-btn");
+
+      if (!query) {
+        clearSearch();
+        return;
+      }
+      clearBtn.classList.remove("hidden");
+
+      const ref = parseScriptureReference(query);
+      if (ref) {
+        showToast(`Abrindo ${ref.book} ${ref.chapter}${ref.verse ? ":" + ref.verse : ""}...`);
+        await renderChapter(ref.book, ref.chapter, ref.verse, true);
+        return;
+      }
+
+      const testamentFilter = document.getElementById("search-testament-filter").value;
+      const allVerses = await getAllVersesFromDB();
+      const normQuery = normalizeStr(query);
+
+      const matches = allVerses.filter((v) => {
+        if (testamentFilter !== "ALL" && v.testament !== testamentFilter) return false;
+        return normalizeStr(v.text).includes(normQuery);
+      });
+
+      const section = document.getElementById("search-results-section");
+      const heading = document.getElementById("search-results-heading");
+      const list = document.getElementById("search-results-list");
+
+      section.classList.remove("hidden");
+      heading.textContent = `${matches.length} ${matches.length === 1 ? "ocorrência" : "ocorrências"} para “${query}”`;
+      list.innerHTML = "";
+
+      if (matches.length === 0) {
+        list.innerHTML = `
+          <div class="py-8 text-center text-sm text-warmgray">
+            Nenhum versículo encontrado para “<strong>${escapeHtml(query)}</strong>”.<br/>
+            <span class="text-xs">Tente uma referência direta (ex: <em>João 3:16</em>, <em>Salmos 23</em>) ou importe um arquivo no Acervo Local.</span>
+          </div>
+        `;
+      } else {
+        const escapedRegex = new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "gi");
+        matches.slice(0, 80).forEach((m) => {
+          const item = document.createElement("button");
+          item.className = "w-full text-left py-3.5 px-3 hover:bg-gold/10 rounded-xl transition-colors flex flex-col gap-1 group";
+          item.onclick = () => renderChapter(m.book, m.chapter, m.verse, true);
+
+          const highlightedText = escapeHtml(m.text).replace(escapedRegex, '<mark class="scripture-mark">$1</mark>');
+
+          item.innerHTML = `
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-gold-dark group-hover:underline">${m.book} ${m.chapter}:${m.verse}</span>
+              <span class="text-[10px] uppercase tracking-wider text-warmgray">${m.testament === "AT" ? "Antigo Testamento" : "Novo Testamento"} • Ler capítulo →</span>
+            </div>
+            <p class="font-scripture text-sm leading-relaxed">${highlightedText}</p>
+          `;
+          list.appendChild(item);
+        });
+      }
+
+      section.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function clearSearch() {
+      document.getElementById("smart-search-input").value = "";
+      document.getElementById("clear-search-btn").classList.add("hidden");
+      document.getElementById("search-results-section").classList.add("hidden");
+    }
+
+    function quickJump(refStr) {
+      document.getElementById("smart-search-input").value = refStr;
+      executeSmartSearch();
+    }
+
+    function focusSearchBar() {
+      const input = document.getElementById("smart-search-input");
+      input.scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(() => input.focus(), 250);
+    }
+
+    /* ======================================================================
+       8. VERSÍCULO DO DIA ALEATÓRIO & SALTO DIRETO PARA O CAPÍTULO
+       ====================================================================== */
+    async function generateRandomVerse() {
+      const allVerses = await getAllVersesFromDB();
+      if (!allVerses.length) return;
+
+      let candidate = allVerses[Math.floor(Math.random() * allVerses.length)];
+      if (allVerses.length > 1 && candidate.key === `${appState.dailyVerse.book}|${appState.dailyVerse.chapter}|${appState.dailyVerse.verse}`) {
+        candidate = allVerses[(allVerses.indexOf(candidate) + 1) % allVerses.length];
+      }
+
+      appState.dailyVerse = {
+        book: candidate.book,
+        chapter: candidate.chapter,
+        verse: candidate.verse,
+        text: candidate.text
+      };
+
+      const container = document.getElementById("daily-verse-container");
+      container.classList.remove("verse-fade-enter");
+      void container.offsetWidth;
+      container.classList.add("verse-fade-enter");
+
+      document.getElementById("daily-verse-text").textContent = `“${candidate.text}”`;
+      document.getElementById("daily-verse-ref").textContent = `${candidate.book} ${candidate.chapter}:${candidate.verse} (BL-AL)`;
+    }
+
+    function openDailyVerseChapter() {
+      const dv = appState.dailyVerse;
+      renderChapter(dv.book, dv.chapter, dv.verse, true);
+    }
+
+    function copyDailyVerse() {
+      const dv = appState.dailyVerse;
+      copyTextFallback(`“${dv.text}” — ${dv.book} ${dv.chapter}:${dv.verse} (Palavra Viva • BL-AL)`);
+      showToast("Versículo do Dia copiado!");
+    }
+
+    /* ======================================================================
+       9. MODAL DE 66 LIVROS E CAPÍTULOS
+       ====================================================================== */
+    function openBookDrawer() {
+      backToBooksGrid();
+      renderBookGrid();
+      openModal("book-drawer-modal");
+    }
+
+    function filterBookDrawer(testament) {
+      appState.drawerTestamentFilter = testament;
+      ["ALL", "AT", "NT"].forEach((t) => {
+        const btn = document.getElementById(`tab-${t.toLowerCase()}-books`);
+        if (t === testament) {
+          btn.className = "px-3.5 py-1.5 rounded-xl bg-gold text-white text-xs font-semibold";
+        } else {
+          btn.className = "px-3.5 py-1.5 rounded-xl border border-gold/30 text-xs font-semibold hover:bg-gold/10";
+        }
+      });
+      renderBookGrid();
+    }
+
+    function renderBookGrid() {
+      const grid = document.getElementById("drawer-books-grid");
+      const filterText = normalizeStr(document.getElementById("book-filter-input").value);
+      grid.innerHTML = "";
+
+      const filtered = BIBLE_CANON.filter((b) => {
+        if (appState.drawerTestamentFilter !== "ALL" && b.testament !== appState.drawerTestamentFilter) return false;
+        if (filterText && !normalizeStr(b.name).includes(filterText)) return false;
+        return true;
+      });
+
+      filtered.forEach((b) => {
+        const isCurrent = b.name === appState.currentBook;
+        const btn = document.createElement("button");
+        btn.className = `p-3 rounded-2xl border text-left transition-all flex flex-col justify-between ${
+          isCurrent ? "border-gold bg-gold/15 shadow-sm" : "border-gold/20 hover:border-gold hover:bg-gold/5"
+        }`;
+        btn.onclick = () => showChaptersForBook(b);
+        btn.innerHTML = `
+          <div class="flex items-center justify-between w-full">
+            <span class="font-serif text-lg font-bold leading-tight">${b.name}</span>
+            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-linen text-warmgray">${b.testament}</span>
+          </div>
+          <span class="text-[11px] text-warmgray mt-1">${b.chapters} ${b.chapters === 1 ? "capítulo" : "capítulos"}</span>
+        `;
+        grid.appendChild(btn);
+      });
+    }
+
+    function showChaptersForBook(bookMeta) {
+      document.getElementById("drawer-books-grid").classList.add("hidden");
+      document.getElementById("drawer-chapters-view").classList.remove("hidden");
+      document.getElementById("drawer-selected-book-title").textContent = `${bookMeta.name} (${bookMeta.chapters} cap.)`;
+
+      const chGrid = document.getElementById("drawer-chapters-grid");
+      chGrid.innerHTML = "";
+
+      for (let c = 1; c <= bookMeta.chapters; c++) {
+        const isSelected = bookMeta.name === appState.currentBook && c === appState.currentChapter;
+        const btn = document.createElement("button");
+        btn.className = `h-10 rounded-xl border text-xs font-bold transition-all ${
+          isSelected ? "bg-gold text-white border-gold shadow-sm" : "border-gold/25 hover:border-gold hover:bg-gold/15"
+        }`;
+        btn.textContent = c;
+        btn.onclick = () => {
+          closeModal("book-drawer-modal");
+          renderChapter(bookMeta.name, c, null, true);
+        };
+        chGrid.appendChild(btn);
+      }
+    }
+
+    function backToBooksGrid() {
+      document.getElementById("drawer-chapters-view").classList.add("hidden");
+      document.getElementById("drawer-books-grid").classList.remove("hidden");
+    }
+
+    /* ======================================================================
+       10. IMPORTADOR LOCAL (.JSON, .TXT, .PDF) & BACKUP
+       ====================================================================== */
+    async function openImportModal() {
+      const stats = await getDatabaseStats();
+      document.getElementById("stat-books").textContent = stats.books;
+      document.getElementById("stat-chapters").textContent = stats.chapters;
+      document.getElementById("stat-verses").textContent = stats.verses.toLocaleString("pt-BR");
+      openModal("import-modal");
+    }
+
+    async function handleFileImport(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const progressBox = document.getElementById("import-progress-box");
+      const statusText = document.getElementById("import-status-text");
+      const percentText = document.getElementById("import-percent-text");
+      const progressBar = document.getElementById("import-progress-bar");
+
+      progressBox.classList.remove("hidden");
+      statusText.textContent = `Lendo ${file.name}...`;
+      progressBar.style.width = "15%";
+      percentText.textContent = "15%";
+
+      try {
+        let importedCount = 0;
+        const lower = file.name.toLowerCase();
+
+        if (lower.endsWith(".json")) {
+          const raw = await file.text();
+          const parsed = JSON.parse(raw);
+          importedCount = await importJSONStructure(parsed, (pct) => {
+            progressBar.style.width = `${pct}%`;
+            percentText.textContent = `${pct}%`;
+          });
+        } else if (lower.endsWith(".pdf")) {
+          importedCount = await importPDFFile(file, (pct, msg) => {
+            statusText.textContent = msg;
+            progressBar.style.width = `${pct}%`;
+            percentText.textContent = `${pct}%`;
+          });
+        } else {
+          const text = await file.text();
+          importedCount = await parseAndStorePlainTextBible(text);
+          progressBar.style.width = "100%";
+          percentText.textContent = "100%";
+        }
+
+        statusText.textContent = `Concluído! ${importedCount.toLocaleString("pt-BR")} versículos salvos.`;
+        showToast(`${importedCount.toLocaleString("pt-BR")} versículos importados`);
+        await openImportModal();
+        await renderChapter(appState.currentBook, appState.currentChapter);
+      } catch (err) {
+        console.error(err);
+        statusText.textContent = "Erro ao processar o arquivo.";
+        showToast("Falha na importação");
+      } finally {
+        event.target.value = "";
+      }
+    }
+
+    async function importPDFFile(file, onProgress) {
+      if (typeof pdfjsLib === "undefined") throw new Error("PDF.js indisponível");
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+      const arrayBuffer = await file.arrayBuffer();
+      const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+      const totalPages = pdf.numPages;
+      let fullText = "";
+
+      for (let pageNum = 1; pageNum <= totalPages; pageNum++) {
+        const page = await pdf.getPage(pageNum);
+        const content = await page.getTextContent();
+        fullText += content.items.map((item) => item.str).join(" ") + "\n";
+
+        if (pageNum % 10 === 0 || pageNum === totalPages) {
+          const pct = Math.min(85, Math.round((pageNum / totalPages) * 85));
+          onProgress(pct, `Lendo página ${pageNum} de ${totalPages}...`);
+        }
+      }
+
+      onProgress(92, "Salvando versículos no PalavraVivaDB...");
+      const count = await parseAndStorePlainTextBible(fullText);
+      onProgress(100, "Concluído!");
+      return count;
+    }
+
+    async function parseAndStorePlainTextBible(fullText) {
+      const db = await openDatabase();
+      const tx = db.transaction(["verses"], "readwrite");
+      const store = tx.objectStore("verses");
+
+      let currentBook = BIBLE_CANON[0];
+      let currentChapter = 1;
+      let count = 0;
+
+      const bookLookup = new Map();
+      BIBLE_CANON.forEach((b) => bookLookup.set(normalizeStr(b.name), b));
+
+      const lines = fullText
+        .replace(/(\d+)\s+([A-ZÁÉÍÓÚÂÊÔÃÕÇ“"‘])/g, "\n$1 $2")
+        .split(/\r?\n/);
+
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line) continue;
+
+        const headingMatch = line.match(/^([1-3]?\s*[A-Za-zÀ-ÿ]+)\s+(\d{1,3})$/);
+        if (headingMatch) {
+          const maybeBook = bookLookup.get(normalizeStr(headingMatch[1]));
+          const maybeCh = parseInt(headingMatch[2], 10);
+          if (maybeBook && maybeCh >= 1 && maybeCh <= maybeBook.chapters) {
+            currentBook = maybeBook;
+            currentChapter = maybeCh;
+            continue;
+          }
+        }
+
+        const verseMatch = line.match(/^(\d{1,3})\s+(.{4,})$/);
+        if (verseMatch) {
+          const vNum = parseInt(verseMatch[1], 10);
+          const vText = verseMatch[2].trim();
+          if (vNum >= 1 && vNum <= 176) {
+            store.put({
+              key: `${currentBook.name}|${currentChapter}|${vNum}`,
+              bookId: currentBook.id,
+              book: currentBook.name,
+              testament: currentBook.testament,
+              chapter: currentChapter,
+              bookChapter: `${currentBook.name}|${currentChapter}`,
+              verse: vNum,
+              text: vText,
+              note: ""
+            });
+            count++;
+          }
+        }
+      }
+
+      await new Promise((resolve, reject) => {
+        tx.oncomplete = () => resolve();
+        tx.onerror = (e) => reject(e.target.error);
+      });
+      return count;
+    }
+
+    async function importJSONStructure(parsed, onProgress) {
+      const db = await openDatabase();
+      const tx = db.transaction(["verses"], "readwrite");
+      const store = tx.objectStore("verses");
+      let count = 0;
+
+      if (Array.isArray(parsed)) {
+        for (let i = 0; i < parsed.length; i++) {
+          const item = parsed[i];
+          if (item.book && item.chapter && item.verse && item.text) {
+            const bookMeta = BIBLE_CANON.find((b) => normalizeStr(b.name) === normalizeStr(item.book)) || BIBLE_CANON[0];
+            store.put({
+              key: `${bookMeta.name}|${item.chapter}|${item.verse}`,
+              bookId: bookMeta.id,
+              book: bookMeta.name,
+              testament: bookMeta.testament,
+              chapter: Number(item.chapter),
+              bookChapter: `${bookMeta.name}|${item.chapter}`,
+              verse: Number(item.verse),
+              text: String(item.text),
+              note: item.note || ""
+            });
+            count++;
+          } else if (item.chapters && Array.isArray(item.chapters)) {
+            const bookMeta = BIBLE_CANON[i] || BIBLE_CANON.find((b) => normalizeStr(b.name) === normalizeStr(item.name || ""));
+            if (!bookMeta) continue;
+            item.chapters.forEach((versesArr, cIdx) => {
+              const chNum = cIdx + 1;
+              versesArr.forEach((vText, vIdx) => {
+                const vNum = vIdx + 1;
+                store.put({
+                  key: `${bookMeta.name}|${chNum}|${vNum}`,
+                  bookId: bookMeta.id,
+                  book: bookMeta.name,
+                  testament: bookMeta.testament,
+                  chapter: chNum,
+                  bookChapter: `${bookMeta.name}|${chNum}`,
+                  verse: vNum,
+                  text: String(vText),
+                  note: ""
+                });
+                count++;
+              });
+            });
+          }
+          if (i % 5 === 0) onProgress(Math.round(((i + 1) / parsed.length) * 100));
+        }
+      }
+
+      await new Promise((resolve) => (tx.oncomplete = resolve));
+      onProgress(100);
+      return count;
+    }
+
+    async function exportDatabaseJSON() {
+      const verses = await getAllVersesFromDB();
+      const blob = new Blob([JSON.stringify(verses, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "palavra-viva-bl-al-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Backup JSON exportado!");
+    }
+
+    async function resetSeedDatabase() {
+      await seedInitialDatabaseIfNeeded(true);
+      await openImportModal();
+      await renderChapter(appState.currentBook, appState.currentChapter);
+      showToast("Base inicial restaurada!");
+    }
+
+    /* ======================================================================
+       11. NOTAS PESSOAIS, EDIÇÃO DE VERSÍCULO E FAVORITOS
+       ====================================================================== */
+    function populateEditBookSelect() {
+      const sel = document.getElementById("edit-book-select");
+      if (sel.options.length > 0) return;
+      BIBLE_CANON.forEach((b) => {
+        const opt = document.createElement("option");
+        opt.value = b.name;
+        opt.textContent = b.name;
+        sel.appendChild(opt);
+      });
+    }
+
+    async function openAddVerseModal(book = appState.currentBook, chapter = appState.currentChapter, verse = 1) {
+      populateEditBookSelect();
+      document.getElementById("edit-book-select").value = book;
+      document.getElementById("edit-chapter-input").value = chapter;
+      document.getElementById("edit-verse-input").value = verse;
+      document.getElementById("edit-text-input").value = "";
+      document.getElementById("edit-note-input").value = "";
+      openModal("edit-verse-modal");
+    }
+
+    async function openEditSelectedVerse() {
+      if (!appState.selectedVerseKey) return;
+      populateEditBookSelect();
+      const db = await openDatabase();
+      const tx = db.transaction(["verses"], "readonly");
+      const v = await new Promise((res) => {
+        const r = tx.objectStore("verses").get(appState.selectedVerseKey);
+        r.onsuccess = () => res(r.result);
+      });
+      if (!v) return;
+
+      document.getElementById("edit-book-select").value = v.book;
+      document.getElementById("edit-chapter-input").value = v.chapter;
+      document.getElementById("edit-verse-input").value = v.verse;
+      document.getElementById("edit-text-input").value = v.text;
+      document.getElementById("edit-note-input").value = v.note || "";
+      openModal("edit-verse-modal");
+    }
+
+    async function saveCustomVerse(e) {
+      e.preventDefault();
+      const bookName = document.getElementById("edit-book-select").value;
+      const chapter = parseInt(document.getElementById("edit-chapter-input").value, 10);
+      const verse = parseInt(document.getElementById("edit-verse-input").value, 10);
+      const text = document.getElementById("edit-text-input").value.trim();
+      const note = document.getElementById("edit-note-input").value.trim();
+
+      const bookMeta = BIBLE_CANON.find((b) => b.name === bookName) || BIBLE_CANON[0];
+      const db = await openDatabase();
+      const tx = db.transaction(["verses"], "readwrite");
+      tx.objectStore("verses").put({
+        key: `${bookMeta.name}|${chapter}|${verse}`,
+        bookId: bookMeta.id,
+        book: bookMeta.name,
+        testament: bookMeta.testament,
+        chapter,
+        bookChapter: `${bookMeta.name}|${chapter}`,
+        verse,
+        text,
+        note
+      });
+
+      await new Promise((res) => (tx.oncomplete = res));
+      closeModal("edit-verse-modal");
+      showToast(`Salvo: ${bookMeta.name} ${chapter}:${verse}`);
+      renderChapter(bookMeta.name, chapter, verse, true);
+    }
+
+    async function openBookmarksModal() {
+      const bookmarks = await loadBookmarksSet();
+      const container = document.getElementById("bookmarks-list-container");
+      container.innerHTML = "";
+
+      if (bookmarks.length === 0) {
+        container.innerHTML = `
+          <div class="py-10 text-center text-sm text-warmgray">
+            Nenhum versículo favoritado ainda.<br/>
+            <span class="text-xs">Clique em um versículo durante a leitura para favoritar.</span>
+          </div>
+        `;
+      } else {
+        bookmarks.forEach((b) => {
+          const card = document.createElement("div");
+          card.className = "p-4 rounded-2xl border border-gold/25 bg-linen/40 flex flex-col gap-2";
+          card.innerHTML = `
+            <div class="flex items-center justify-between">
+              <button class="text-xs font-bold text-gold-dark hover:underline" onclick="closeModal('bookmarks-modal'); renderChapter('${b.book}', ${b.chapter}, ${b.verse}, true);">
+                ${b.book} ${b.chapter}:${b.verse} →
+              </button>
+              <button class="text-xs text-warmgray hover:text-red-600" onclick="removeBookmarkByKey('${b.key}')">Remover</button>
+            </div>
+            <p class="font-scripture text-sm italic">“${escapeHtml(b.text)}”</p>
+          `;
+          container.appendChild(card);
+        });
+      }
+      openModal("bookmarks-modal");
+    }
+
+    async function removeBookmarkByKey(key) {
+      const db = await openDatabase();
+      const tx = db.transaction(["bookmarks"], "readwrite");
+      tx.objectStore("bookmarks").delete(key);
+      await new Promise((res) => (tx.oncomplete = res));
+      await loadBookmarksSet();
+      openBookmarksModal();
+      renderChapter(appState.currentBook, appState.currentChapter);
+    }
+
+    /* ======================================================================
+       12. TEMAS, TIPOGRAFIA E UTILITÁRIOS
+       ====================================================================== */
+    function setReadingTheme(theme) {
+      document.body.classList.remove("theme-linen", "theme-sepia", "theme-night");
+      document.body.classList.add(`theme-${theme}`);
+
+      ["linen", "sepia", "night"].forEach((t) => {
+        const btn = document.getElementById(`btn-theme-${t}`);
+        if (t === theme) {
+          btn.className = "w-7 h-7 rounded-lg flex items-center justify-center text-xs transition-all bg-gold text-white";
+        } else {
+          btn.className = "w-7 h-7 rounded-lg flex items-center justify-center text-xs transition-all opacity-70 hover:opacity-100";
+        }
+      });
+    }
+
+    function adjustFontSize(delta) {
+      appState.scriptureSizeRem = Math.min(1.65, Math.max(0.95, appState.scriptureSizeRem + delta));
+      document.documentElement.style.setProperty("--scripture-size", `${appState.scriptureSizeRem.toFixed(2)}rem`);
+    }
+
+    function toggleLineSpacing() {
+      appState.spaciousLeading = !appState.spaciousLeading;
+      document.documentElement.style.setProperty("--scripture-leading", appState.spaciousLeading ? "1.95" : "1.55");
+      showToast(appState.spaciousLeading ? "Espaçamento amplo ativado" : "Espaçamento compacto ativado");
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove("hidden");
+      el.classList.add("flex");
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add("hidden");
+      el.classList.remove("flex");
+    }
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function copyTextFallback(text) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+      } catch (e) {
+        console.error(e);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const banner = document.getElementById("toast-banner");
+      document.getElementById("toast-message").textContent = msg;
+      banner.classList.remove("opacity-0", "translate-y-3");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add("opacity-0", "translate-y-3");
+      }, 2800);
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /* ======================================================================
+       13. INICIALIZAÇÃO DA APLICAÇÃO
+       ====================================================================== */
+    window.addEventListener("DOMContentLoaded", async () => {
+      const searchInput = document.getElementById("smart-search-input");
+      searchInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          executeSmartSearch();
+        }
+      });
+
+      ["book-drawer-modal", "import-modal", "edit-verse-modal", "bookmarks-modal"].forEach((modalId) => {
+        document.getElementById(modalId).addEventListener("click", (e) => {
+          if (e.target.id === modalId) closeModal(modalId);
+        });
+      });
+
+      await seedInitialDatabaseIfNeeded(false);
+      await loadBookmarksSet();
+      const stats = await getDatabaseStats();
+      document.getElementById("db-status-footer").innerHTML = `
+        <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+        PalavraVivaDB: 66 Livros • ${stats.verses.toLocaleString("pt-BR")} Versículos
+      `;
+      await renderChapter("Gênesis", 1);
+    });
+  </script>
+</body>
+</html>
+```
